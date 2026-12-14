@@ -1,9 +1,112 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Bug,
+  ClipboardCheck,
+  Cloud,
+  Database,
+  Kanban,
+  LayoutTemplate,
+  LockKeyhole,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
+import {
+  siExpress,
+  siGithub,
+  siGooglegemini,
+  siHtml5,
+  siJavascript,
+  siJsonwebtokens,
+  siMongodb,
+  siMysql,
+  siNodedotjs,
+  siPostman,
+  siPython,
+  siReact,
+  siSelenium,
+  siSocketdotio,
+  siSpring,
+  siSpringboot,
+  siSpringsecurity,
+  siTailwindcss,
+  type SimpleIcon,
+} from 'simple-icons';
 import { skillCategories, skillEvidence, type Skill } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 
 const HUES = ['#ff3d5a', '#46e3a8', '#4cc9ff', '#ffb547', '#b98bff', '#ff8a5c'];
+
+type BrandSpec = { icon: SimpleIcon; color?: string };
+
+const BRAND_LOGOS: Record<string, BrandSpec> = {
+  Postman: { icon: siPostman },
+  Selenium: { icon: siSelenium },
+  'JWT Authentication': { icon: siJsonwebtokens, color: '#d63aff' },
+  'Spring Security': { icon: siSpringsecurity },
+  'React.js': { icon: siReact },
+  JavaScript: { icon: siJavascript },
+  'Tailwind CSS': { icon: siTailwindcss },
+  'HTML5 & CSS3': { icon: siHtml5 },
+  'Java & Spring Boot': { icon: siSpringboot },
+  'Node.js': { icon: siNodedotjs },
+  'Express.js': { icon: siExpress, color: '#f4f1ec' },
+  Python: { icon: siPython },
+  'Socket.IO': { icon: siSocketdotio, color: '#f4f1ec' },
+  MySQL: { icon: siMysql },
+  'MongoDB Atlas': { icon: siMongodb },
+  'Spring Data JPA': { icon: siSpring },
+  'Google Gemini AI': { icon: siGooglegemini },
+  'Git & GitHub': { icon: siGithub, color: '#f4f1ec' },
+};
+
+function SkillIconBadge({ name, hue }: { name: string; hue: string }): { node: ReactNode; color: string } {
+  const brand = BRAND_LOGOS[name];
+  if (brand) {
+    const color = brand.color ?? `#${brand.icon.hex}`;
+    return {
+      color,
+      node: (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden>
+          <path d={brand.icon.path} />
+        </svg>
+      ),
+    };
+  }
+
+  if (name === 'Microsoft Azure Concepts') {
+    return {
+      color: '#0078D4',
+      node: (
+        <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden>
+          <path fill="#f25022" d="M2 2h9.5v9.5H2z" />
+          <path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z" />
+          <path fill="#00a4ef" d="M2 12.5h9.5V22H2z" />
+          <path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z" />
+        </svg>
+      ),
+    };
+  }
+
+  const lucideMap: Record<string, ReactNode> = {
+    'Quality Assurance Testing': <ShieldCheck size={22} />,
+    'STLC & RTM': <ClipboardCheck size={22} />,
+    'Defect Lifecycle': <Bug size={22} />,
+    'Boundary Value Analysis': <SlidersHorizontal size={22} />,
+    'API Security': <LockKeyhole size={22} />,
+    'Cloud Computing': <Cloud size={22} />,
+    'Web Design': <LayoutTemplate size={22} />,
+    SQL: <Database size={22} />,
+    'AI Ethics': <Sparkles size={22} />,
+    'Project Management': <Kanban size={22} />,
+  };
+
+  return {
+    color: hue,
+    node: lucideMap[name] ?? <ShieldCheck size={22} />,
+  };
+}
 
 export default function Skills() {
   const [cat, setCat] = useState(0);
@@ -12,7 +115,11 @@ export default function Skills() {
 
   return (
     <>
-      <SectionHeading kicker="Genres" title="My Skill Universe" aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it appears across projects, QA suites, and studies.</p>} />
+      <SectionHeading
+        kicker="Genres"
+        title="My Skill Universe"
+        aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it appears across projects and certifications.</p>}
+      />
 
       <div className="gutter grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
         <div className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0" role="tablist" aria-label="Skill categories">
@@ -60,6 +167,7 @@ export default function Skills() {
 function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
   const [open, setOpen] = useState(false);
   const evidence = skillEvidence[skill.name];
+  const { node, color } = SkillIconBadge({ name: skill.name, hue });
 
   return (
     <motion.button
@@ -75,17 +183,17 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
       }}
       whileHover={{ y: -6 }}
       className="group relative flex min-h-[148px] flex-col overflow-hidden rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/20"
-      style={{ boxShadow: open ? `0 18px 50px -12px ${hue}55, 0 0 0 1px ${hue}66` : undefined }}
+      style={{ boxShadow: open ? `0 18px 50px -12px ${color}55, 0 0 0 1px ${color}66` : undefined }}
     >
-      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-60" style={{ background: hue }} />
+      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-60" style={{ background: color }} />
       <motion.span
-        className="relative flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl tracking-wide"
-        style={{ background: `${hue}1f`, color: hue, boxShadow: `inset 0 0 0 1px ${hue}55` }}
+        className="relative flex h-12 w-12 items-center justify-center rounded-lg"
+        style={{ background: `${color}1f`, color, boxShadow: `inset 0 0 0 1px ${color}55` }}
         animate={open ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
         transition={{ duration: 0.5 }}
         aria-hidden
       >
-        {skill.mono}
+        {node}
       </motion.span>
       <span className="relative mt-4 flex flex-wrap items-center gap-2 text-[15px] font-semibold text-bone">
         {skill.name}
