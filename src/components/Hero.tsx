@@ -153,14 +153,6 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
               <button type="button" onClick={onResume} className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8">
                 <span className="text-lg">⤓</span> View CV
               </button>
-            ) : profileId === 'qalead' ? (
-              <button
-                type="button"
-                onClick={() => scrollTo('#qa')}
-                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
-              >
-                <span className="text-lg leading-none">✦</span> Explore QA Lab
-              </button>
             ) : (
               <button
                 type="button"

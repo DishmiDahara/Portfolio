@@ -12,7 +12,6 @@ import Scene from './components/Scene';
 import About from './components/About';
 import Seasons from './components/Seasons';
 import Originals from './components/Originals';
-import QAShowcase from './components/QAShowcase';
 import TopPicks from './components/TopPicks';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
@@ -25,6 +24,7 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 type Stage = 'opening' | 'profiles' | 'home';
+type PdfKind = 'cv' | 'test-cases' | null;
 
 const STORAGE_KEY = 'dishmi-series-profile';
 
@@ -51,7 +51,7 @@ function Series() {
   const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'dishmi');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const [pdfModal, setPdfModal] = useState<PdfKind>(null);
   const [toast, setToast] = useState<string | null>(null);
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
@@ -91,17 +91,16 @@ function Series() {
 
   const closeIntro = useCallback(() => setPlaying(false), []);
   const closeProject = useCallback(() => setProject(null), []);
-  const closeResume = useCallback(() => setResumeOpen(false), []);
+  const closePdf = useCallback(() => setPdfModal(null), []);
 
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
     journey: <Seasons />,
     originals: <Originals onOpen={setProject} />,
-    qa: <QAShowcase />,
     picks: <TopPicks />,
     skills: <Skills />,
     moments: <Achievements />,
-    story: <ResumeSection onView={() => setResumeOpen(true)} />,
+    story: <ResumeSection onView={() => setPdfModal('cv')} onViewTestCases={() => setPdfModal('test-cases')} />,
   };
 
   return (
@@ -118,7 +117,7 @@ function Series() {
         <motion.div initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, ease: EASE }}>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
           <main>
-            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} profileId={profileId} />
+            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setPdfModal('cv')} profileId={profileId} />
             <ContinueWatching order={order} />
             {order.map((id) => (
               <Scene key={id} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
@@ -133,7 +132,19 @@ function Series() {
       <Suspense fallback={null}>
         <AnimatePresence>{playing && <PlayIntro key="intro" onClose={closeIntro} />}</AnimatePresence>
         <AnimatePresence>{project && <ProjectModal key="project" project={project} onClose={closeProject} onSwitch={setProject} />}</AnimatePresence>
-        <AnimatePresence>{resumeOpen && <ResumeModal key="resume" onClose={closeResume} />}</AnimatePresence>
+        <AnimatePresence>
+          {pdfModal === 'cv' && <ResumeModal key="cv-pdf" onClose={closePdf} />}
+          {pdfModal === 'test-cases' && (
+            <ResumeModal
+              key="test-cases-pdf"
+              title="QA Test Case Specification (PDF)"
+              pdfUrl="/Dishmi_QA_Test_Cases.pdf"
+              downloadName="Dishmi_QA_Test_Cases.pdf"
+              showSheetOnMobile={false}
+              onClose={closePdf}
+            />
+          )}
+        </AnimatePresence>
       </Suspense>
 
       <AnimatePresence>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
 import { EASE, Magnetic, SectionHeading } from './fx';
 
-export default function ResumeSection({ onView }: { onView: () => void }) {
+export default function ResumeSection({ onView, onViewTestCases }: { onView: () => void; onViewTestCases: () => void }) {
   return (
     <>
       <SectionHeading kicker="The Screenplay" title="The Full Story" />
@@ -57,6 +57,15 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
               </div>
             ))}
           </dl>
+          <div className="mt-5 text-center lg:text-left">
+            <button
+              type="button"
+              onClick={onViewTestCases}
+              className="text-xs text-smoke underline decoration-white/15 underline-offset-4 transition hover:text-mist hover:decoration-white/40"
+            >
+              Sample QA Test Cases (PDF) ↗
+            </button>
+          </div>
         </div>
       </div>
     </>

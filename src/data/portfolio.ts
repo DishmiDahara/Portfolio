@@ -248,6 +248,7 @@ export const projects: Project[] = [
       { value: '9 Certs', label: 'verified credential viewer' },
     ],
     github: 'https://github.com/DishmiDahara/Portfolio',
+    liveUrl: 'https://dishmi.vercel.app',
     image: '/projects/portfolio-series.webp',
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'tenants',
@@ -668,7 +669,7 @@ export const introSlides: IntroSlide[] = [
 ];
 
 export type ProfileId = 'dishmi' | 'recruiter' | 'developer' | 'qalead';
-export type SectionId = 'about' | 'journey' | 'originals' | 'qa' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
 
 export const viewerProfiles: {
   id: ProfileId;
@@ -682,28 +683,28 @@ export const viewerProfiles: {
     name: 'Dishmi',
     blurb: 'The full series, in order',
     color: '#e5132b',
-    order: ['about', 'journey', 'originals', 'qa', 'picks', 'skills', 'moments', 'story'],
+    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
     blurb: 'CV, credentials & experience first',
     color: '#4cc9ff',
-    order: ['story', 'moments', 'originals', 'skills', 'qa', 'about', 'journey', 'picks'],
+    order: ['story', 'moments', 'originals', 'skills', 'about', 'journey', 'picks'],
   },
   {
     id: 'developer',
     name: 'Developer',
     blurb: 'GitHub repos, live apps & stack first',
     color: '#46e3a8',
-    order: ['originals', 'skills', 'qa', 'journey', 'moments', 'about', 'picks', 'story'],
+    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
   },
   {
     id: 'qalead',
     name: 'QA Lead',
-    blurb: 'CEYPETCO QA, QA Suite & STLC first',
+    blurb: 'CEYPETCO QA, QA Suite & skills first',
     color: '#ffb547',
-    order: ['qa', 'originals', 'moments', 'skills', 'picks', 'journey', 'about', 'story'],
+    order: ['originals', 'moments', 'skills', 'picks', 'journey', 'about', 'story'],
   },
 ];
 
@@ -711,7 +712,6 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   about: { nav: 'About', card: 'About Me', meta: 'The Pilot • CEYPETCO Intern & SLIATE', palette: violet },
   journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
   originals: { nav: 'Projects', card: 'Projects & GitHub', meta: `CEYPETCO • 3 GitHub Repos • Portfolio`, palette: crimson },
-  qa: { nav: 'QA Lab', card: 'QA Methodology Lab', meta: 'STLC • BVA/EP • Illustrative Samples', palette: jade },
   picks: { nav: 'Top 10', card: 'Top Picks', meta: 'Top 10 Highlights', palette: crimson },
   skills: { nav: 'Skills', card: 'Skill Universe', meta: `${skillCategories.length} Categories • Verified`, palette: ocean },
   moments: { nav: 'Certs', card: 'Credentials', meta: `${certifications.length} Certificates & Highlights`, palette: amber },

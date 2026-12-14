@@ -6,7 +6,21 @@ import { useMedia } from '../hooks/useMedia';
 import { EASE } from './fx';
 import { ResumeSheet } from './ResumeViewer';
 
-export default function ResumeModal({ onClose }: { onClose: () => void }) {
+type Props = {
+  title?: string;
+  pdfUrl?: string;
+  downloadName?: string;
+  showSheetOnMobile?: boolean;
+  onClose: () => void;
+};
+
+export default function ResumeModal({
+  title = 'The Full Story — CV',
+  pdfUrl = profile.resumePdf,
+  downloadName = profile.resumeFilename,
+  showSheetOnMobile = true,
+  onClose,
+}: Props) {
   useScrollLock(true);
   const small = useMedia('(max-width: 767px)');
 
@@ -24,15 +38,18 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
       exit={{ opacity: 0 }}
       role="dialog"
       aria-modal="true"
-      aria-label="Curriculum Vitae"
+      aria-label={title}
     >
       <div className="gutter flex h-16 shrink-0 items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
-        <p className="truncate font-display text-2xl tracking-wide text-bone">The Full Story — CV</p>
+        <p className="truncate font-display text-2xl tracking-wide text-bone">{title}</p>
         <div className="flex items-center gap-2">
-          <a href={profile.resumePdf} download={profile.resumeFilename} className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink">
+          <a href={pdfUrl} target="_blank" rel="noreferrer" className="hidden rounded-md border border-white/20 px-3 py-2 text-xs font-semibold text-bone transition hover:border-bone sm:inline-block">
+            Open Tab ↗
+          </a>
+          <a href={pdfUrl} download={downloadName} className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink">
             ⤓ Download PDF
           </a>
-          <button type="button" onClick={onClose} aria-label="Close resume" data-cursor="close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20">
+          <button type="button" onClick={onClose} aria-label="Close document" data-cursor="close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20">
             ✕
           </button>
         </div>
@@ -45,13 +62,13 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
       >
         {small ? (
           <div data-lenis-prevent className="h-full overflow-y-auto">
-            <ResumeSheet />
-            <a href={profile.resumePdf} target="_blank" rel="noreferrer" className="glass mt-4 flex min-h-12 items-center justify-center rounded-md text-sm font-semibold text-bone">
-              Open original PDF ↗
+            {showSheetOnMobile && <ResumeSheet />}
+            <a href={pdfUrl} target="_blank" rel="noreferrer" className="glass mt-4 flex min-h-12 items-center justify-center rounded-md text-sm font-semibold text-bone">
+              Open PDF in browser ↗
             </a>
           </div>
         ) : (
-          <iframe title="Dishmi Dahara Gajanayaka CV (PDF)" src={`${profile.resumePdf}#view=FitH`} className="h-full w-full rounded-xl bg-white" />
+          <iframe title={title} src={`${pdfUrl}#view=FitH`} className="h-full w-full rounded-xl bg-white" />
         )}
       </motion.div>
     </motion.div>

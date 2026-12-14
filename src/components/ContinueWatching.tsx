@@ -12,7 +12,6 @@ const GLYPHS: Record<SectionId, string> = {
   about: 'D',
   journey: 'S01',
   originals: '5',
-  qa: 'QA',
   picks: '10',
   skills: '{ }',
   moments: '★',
