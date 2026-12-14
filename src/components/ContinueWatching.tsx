@@ -55,9 +55,27 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
                 transition={{ duration: 0.5, ease: EASE, delay: 0 }}
               >
                 <div className="relative h-full w-full overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,61,90,0.6)]">
-                  <motion.div className="absolute inset-0" animate={{ scale: hovered === i ? 1.12 : 1 }} transition={{ duration: 0.8, ease: EASE }}>
+                  <motion.div className="absolute inset-0" animate={{ scale: hovered === i ? 1.1 : 1 }} transition={{ duration: 0.8, ease: EASE }}>
                     <PosterBackdrop palette={meta.palette}>
-                      <span className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.07] sm:text-[9rem]">{GLYPHS[id]}</span>
+                      <img
+                        src={meta.image}
+                        alt={meta.card}
+                        loading="lazy"
+                        className={`h-full w-full transition duration-500 ${
+                          id === 'about'
+                            ? 'object-contain object-right-bottom opacity-85 group-hover:opacity-100'
+                            : 'object-cover object-top opacity-65 group-hover:opacity-85'
+                        }`}
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(7,7,10,0.12) 0%, rgba(7,7,10,0.52) 56%, rgba(7,7,10,0.95) 100%)',
+                        }}
+                      />
+                      <span className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.06] sm:text-[9rem]">{GLYPHS[id]}</span>
                     </PosterBackdrop>
                   </motion.div>
                   <div className="absolute inset-0 flex flex-col justify-end p-4">

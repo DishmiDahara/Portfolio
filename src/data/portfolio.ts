@@ -711,12 +711,12 @@ export const viewerProfiles: {
   },
 ];
 
-export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • CEYPETCO Intern & SLIATE', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Projects', card: 'Projects & GitHub', meta: `CEYPETCO • 3 GitHub Repos • Portfolio`, palette: crimson },
-  picks: { nav: 'Top 10', card: 'Top Picks', meta: 'Top 10 Highlights', palette: crimson },
-  skills: { nav: 'Skills', card: 'Skill Universe', meta: `${skillCategories.length} Categories • Verified`, palette: ocean },
-  moments: { nav: 'Certs', card: 'Credentials', meta: `${certifications.length} Certificates & Highlights`, palette: amber },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'CV & Experience • View & download', palette: violet },
+export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; image: string; palette: Palette }> = {
+  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • CEYPETCO Intern & SLIATE', image: '/assets/portrait-720.webp', palette: violet },
+  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, image: '/projects/ceypetco-web.webp', palette: amber },
+  originals: { nav: 'Projects', card: 'Projects & GitHub', meta: `CEYPETCO • 3 GitHub Repos • Portfolio`, image: '/projects/vadu-maduwa.webp', palette: crimson },
+  picks: { nav: 'Top 10', card: 'Top Picks', meta: 'Top 10 Highlights', image: '/projects/mindspace.webp', palette: crimson },
+  skills: { nav: 'Skills', card: 'Skill Universe', meta: `${skillCategories.length} Categories • Verified`, image: '/projects/qa-management-suite.webp', palette: ocean },
+  moments: { nav: 'Certs', card: 'Credentials', meta: `${certifications.length} Certificates & Highlights`, image: '/certs/apisec-api-security.jpg', palette: amber },
+  story: { nav: 'Resume', card: 'The Full Story', meta: 'CV & Experience • View & download', image: '/projects/portfolio-series.webp', palette: violet },
 };
