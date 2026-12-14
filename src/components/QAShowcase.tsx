@@ -8,6 +8,7 @@ import {
   ChevronUp,
   ClipboardList,
   Copy,
+  Download,
   FileSearch,
   FileText,
   PlayCircle,
@@ -143,6 +144,15 @@ export default function QAShowcase() {
                       {mod}
                     </button>
                   ))}
+                  <a
+                    href="/Dishmi_QA_Test_Cases.pdf"
+                    download="Dishmi_QA_Test_Cases.pdf"
+                    data-cursor="link"
+                    className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-bone px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-white"
+                  >
+                    <Download size={13} />
+                    <span>Download PDF</span>
+                  </a>
                 </div>
               </div>
 
