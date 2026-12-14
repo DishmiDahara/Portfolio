@@ -1,0 +1,79 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1349 >>
+stream
+BT
+/F2 20 Tf
+50 740 Td
+(Dishmi Dahara Gajanayaka) Tj
+/F1 11 Tf
+0 -22 Td
+(IT Undergraduate | Aspiring QA Engineer & Full-Stack Developer) Tj
+0 -16 Td
+(Email: dishmidahara.work@gmail.com | LinkedIn: dishmidaharagajanayaka | Location: Sri Lanka) Tj
+0 -24 Td
+/F2 13 Tf
+(EDUCATION) Tj
+/F1 10 Tf
+0 -16 Td
+(Higher National Diploma in Information Technology \(HNDIT\)) Tj
+0 -14 Td
+(Sri Lanka Institute of Advanced Technological Education \(SLIATE\) - Sri Lanka) Tj
+0 -24 Td
+/F2 13 Tf
+(CORE COMPETENCIES & TECHNICAL SKILLS) Tj
+/F1 10 Tf
+0 -16 Td
+(Quality Assurance: STLC, Manual Testing, BVA, Equivalence Partitioning, Bug Reporting) Tj
+0 -14 Td
+(Automation & Tools: Selenium WebDriver, Postman API Testing, Git, GitHub) Tj
+0 -14 Td
+(Full-Stack Development: React.js, JavaScript \(ES6+\), HTML5, CSS3, Node.js, Express.js, MongoDB, MySQL) Tj
+0 -24 Td
+/F2 13 Tf
+(FEATURED PROJECTS & QA EXPERIENCE) Tj
+/F1 10 Tf
+0 -16 Td
+(1. MindSpace - Mental Health Platform \(Full-Stack React/Node + Comprehensive STLC Test Suite\)) Tj
+0 -14 Td
+(2. E-Channeling Healthcare Platform \(System Testing, Boundary Testing & Defect Logging\)) Tj
+0 -14 Td
+(3. Hardware Inventory & Order Tracking System \(CRUD Verification & SQL Validation\)) Tj
+0 -24 Td
+/F2 13 Tf
+(TARGET ROLES) Tj
+/F1 10 Tf
+0 -16 Td
+(Seeking QA Engineer Intern & Full-Stack Developer Intern opportunities.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001652 00000 n 
+0000001722 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1797
+%%EOF
