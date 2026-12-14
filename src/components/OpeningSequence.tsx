@@ -33,24 +33,42 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[120] overflow-hidden bg-black"
+      className="fixed inset-0 z-[120] overflow-hidden bg-ink"
       exit={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
       transition={{ duration: 0.9, ease: EASE }}
       role="dialog"
       aria-label="Opening titles"
     >
+      {/* Letterbox bars */}
       <motion.div className="absolute inset-x-0 top-0 z-30 h-[7vh] bg-black" initial={{ y: 0 }} animate={{ y: beat >= 6 ? '-100%' : 0 }} transition={{ duration: 1.2, ease: EASE }} />
       <motion.div className="absolute inset-x-0 bottom-0 z-30 h-[7vh] bg-black" initial={{ y: 0 }} animate={{ y: beat >= 6 ? '100%' : 0 }} transition={{ duration: 1.2, ease: EASE }} />
 
+      {/* Crimson studio glow */}
       <motion.div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(60% 50% at 50% 55%, rgba(229,19,43,0.22), transparent 70%)' }}
+        style={{ background: 'radial-gradient(58% 52% at 50% 48%, rgba(229,19,43,0.34), rgba(110,13,29,0.12) 45%, transparent 72%)' }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: beat >= 2 ? [0, 0.9, 0.5, 1] : 0 }}
-        transition={{ duration: 1.4 }}
+        animate={{ opacity: beat >= 2 ? 1 : 0 }}
+        transition={{ duration: 1.4, ease: EASE }}
       />
 
+      {/* Crisp architectural studio background lines & streaks */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: beat >= 2 ? 1 : 0 }}
+        transition={{ duration: 1.2 }}
+      >
+        <div className="absolute inset-0 opacity-60 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.035)_0px,rgba(255,255,255,0.035)_1px,transparent_1px,transparent_56px)]" />
+        <div className="absolute inset-x-0 top-[26%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <div className="absolute inset-x-0 top-[76%] h-px bg-gradient-to-r from-transparent via-crimson-2/30 to-transparent" />
+        <span className="light-streak left-[15%] top-[28%] w-[70vw]" style={{ animationDelay: '0.8s' }} />
+        <span className="light-streak left-[25%] top-[62%] w-[50vw]" style={{ animationDelay: '3.2s' }} />
+      </motion.div>
+
+      {/* Studio intro card */}
       <AnimatePresence>
         {beat === 1 && (
           <motion.div
@@ -81,51 +99,67 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         )}
       </AnimatePresence>
 
+      {/* Sharp portrait centered cleanly above bottom controls */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[68vh] max-w-[900px] items-end justify-center"
-        initial={{ opacity: 0, scale: 1.12, filter: 'blur(18px) brightness(0.3)' }}
+        className="absolute inset-x-0 bottom-[16vh] z-[2] mx-auto flex h-[54vh] max-w-[820px] items-end justify-center sm:bottom-[17vh] sm:h-[58vh]"
+        initial={{ opacity: 0, scale: 1.08, filter: 'blur(14px) brightness(0.4)' }}
         animate={beat >= 4 ? { opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' } : {}}
-        transition={{ duration: 1.6, ease: EASE }}
+        transition={{ duration: 1.4, ease: EASE }}
       >
+        {/* Rim-light halo behind portrait */}
+        <div
+          aria-hidden
+          className="absolute bottom-[6%] left-1/2 h-[82%] aspect-square -translate-x-1/2 rounded-full border border-crimson-2/25 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_70px_rgba(229,19,43,0.18)]"
+        />
         <img
           src={profile.portrait.src}
           srcSet={profile.portrait.srcSet}
-          sizes="(max-width: 768px) 100vw, 900px"
+          sizes="(max-width: 768px) 92vw, 720px"
           alt={profile.portrait.alt}
-          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_55%,transparent_98%)]"
+          className="relative h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
         />
       </motion.div>
-      <div aria-hidden className="absolute inset-0 z-[1] bg-[radial-gradient(70%_60%_at_50%_40%,transparent_30%,rgba(0,0,0,0.85)_100%)]" />
 
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
+      {/* Clean bottom floor scrim so tagline & PLAY never cut through the portrait */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[30vh] bg-gradient-to-t from-ink via-ink/90 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(80%_75%_at_50%_45%,transparent_45%,rgba(7,7,10,0.8)_100%)]" />
+
+      {/* Title */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
         <motion.h1
-          className="font-display leading-[0.82] text-bone drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
-          style={{ fontSize: 'clamp(4.6rem, 20vw, 15rem)' }}
+          className="font-display leading-[0.82] text-bone drop-shadow-[0_8px_40px_rgba(0,0,0,0.85)]"
+          style={{ fontSize: 'clamp(4.2rem, 17vw, 13.5rem)' }}
           initial={{ opacity: 0, scale: 1.3, filter: 'blur(20px)', letterSpacing: '0.5em' }}
-          animate={beat >= 2 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '0.04em', y: beat >= 4 ? '-30vh' : 0 } : {}}
+          animate={beat >= 2 ? { opacity: 1, scale: 1, filter: 'blur(0px)', letterSpacing: '0.04em', y: beat >= 4 ? '-32vh' : 0 } : {}}
           transition={{ duration: 1.3, ease: EASE }}
         >
           {profile.firstName}
         </motion.h1>
         <motion.p
-          className="font-sans text-sm font-bold text-crimson-2 [text-shadow:0_2px_20px_rgba(0,0,0,0.9)] sm:text-lg"
+          className="font-sans text-xs font-bold text-crimson-2 [text-shadow:0_2px_20px_rgba(0,0,0,0.95)] sm:text-base"
           initial={{ opacity: 0, letterSpacing: '1.4em' }}
-          animate={beat >= 3 ? { opacity: 1, letterSpacing: '0.7em', y: beat >= 4 ? '-30vh' : 0 } : {}}
+          animate={beat >= 3 ? { opacity: 1, letterSpacing: '0.68em', y: beat >= 4 ? '-32vh' : 0 } : {}}
           transition={{ duration: 1.1, ease: EASE }}
         >
           {profile.seriesTag}
         </motion.p>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[9vh] z-20 flex flex-col items-center gap-6 px-4 text-center">
-        <motion.p
-          className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-bone/90 sm:text-sm sm:tracking-[0.4em]"
+      {/* Tagline + PLAY cleanly positioned on dark floor below portrait */}
+      <div className="absolute inset-x-0 bottom-[5vh] z-20 flex flex-col items-center gap-4 px-4 text-center sm:bottom-[6vh] sm:gap-5">
+        <motion.div
+          className="flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.28em]"
           initial={{ opacity: 0, y: 14 }}
           animate={beat >= 5 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          {profile.tagline.join('  •  ')}
-        </motion.p>
+          {profile.tagline.map((t, i) => (
+            <span key={t} className="inline-flex items-center gap-3">
+              {i > 0 && <span className="h-1 w-1 rounded-full bg-crimson-2" />}
+              <span>{t}</span>
+            </span>
+          ))}
+        </motion.div>
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={beat >= 6 ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 0.7, ease: EASE }}>
           <Magnetic>
             <button
@@ -133,9 +167,9 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
               data-cursor="play"
               onClick={onDone}
               tabIndex={beat >= 6 ? 0 : -1}
-              className="group flex items-center gap-3 rounded-full bg-bone px-9 py-4 font-sans text-base font-bold tracking-wide text-ink shadow-[0_0_60px_rgba(229,19,43,0.45)] transition hover:bg-white"
+              className="group flex items-center gap-3 rounded-full bg-bone px-9 py-3.5 font-sans text-sm font-bold tracking-wide text-ink shadow-[0_0_60px_rgba(229,19,43,0.45)] transition hover:bg-white sm:px-10 sm:py-4 sm:text-base"
             >
-              <span className="text-lg transition-transform group-hover:scale-125">▶</span> PLAY
+              <span className="text-base transition-transform group-hover:scale-125 sm:text-lg">▶</span> PLAY
             </button>
           </Magnetic>
         </motion.div>

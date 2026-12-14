@@ -115,8 +115,7 @@ a:focus-visible {
 .light-streak {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 90, 110, 0.9), transparent);
-  filter: blur(0.4px);
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 110, 0.95), transparent);
   animation: streak 7s var(--ease-cine) infinite;
   opacity: 0;
 }
