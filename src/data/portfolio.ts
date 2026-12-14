@@ -20,7 +20,7 @@ export const profile = {
   aboutLong:
     'I have hands-on experience developing full-stack applications using Java Spring Boot, the MERN stack (MongoDB, Express.js, React, and Node.js), Socket.IO, MySQL, and AI integrations — alongside contributing to the official website of Ceylon Petroleum Corporation (CEYPETCO) as part of the Quality Assurance team.',
   location: 'Colombo, Western Province, Sri Lanka',
-  email: 'dishmidahara.work@gmail.com',
+  email: 'daharagajanayaka@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/dishmidaharagajanayaka/',
     github: 'https://github.com/DishmiDahara',
