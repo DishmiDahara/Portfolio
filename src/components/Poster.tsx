@@ -107,20 +107,15 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
   );
 }
 
-/** Platform mark used in the nav, hero, and footer — Dishmi's D emblem + SERIES. */
+/** Platform mark used in the nav, hero, and footer — Dishmi's D | PORTFOLIO logo. */
 export function SeriesMark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className}`}>
-      <svg viewBox="0 0 24 32" className="h-[1.1em] w-auto" aria-hidden>
-        <path
-          d="M5 4h7.5C18 4 21 8.5 21 16s-3 12-8.5 12H5V4z"
-          fill="none"
-          stroke="#e5132b"
-          strokeWidth="3.8"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="font-sans text-[0.62em] font-bold tracking-[0.36em] text-mist">PORTFOLIO</span>
+    <span className={`inline-flex items-center ${className}`}>
+      <img
+        src="/assets/logo.png"
+        alt="D Portfolio"
+        className="h-[1.25em] w-auto object-contain select-none"
+      />
     </span>
   );
 }

@@ -34,7 +34,7 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
           </motion.div>
 
           <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 backdrop-blur sm:left-7 sm:top-7">
-            <span className="font-display text-lg leading-none text-crimson-2">D</span>
+            <img src="/assets/logo-d.png" alt="" className="h-4 w-4 object-contain" />
             <span className="text-[10px] font-bold tracking-[0.3em] text-bone/90">ORIGINAL</span>
           </div>
           <span className="absolute right-5 top-5 rounded border border-white/30 bg-black/55 px-2 py-0.5 text-[10px] font-bold text-bone backdrop-blur sm:right-7 sm:top-7">{project.year}</span>
