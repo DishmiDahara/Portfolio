@@ -1,10 +1,10 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Mail } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, Send } from 'lucide-react';
 import { siGithub, siInstagram } from 'simple-icons';
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
-import { EASE, Magnetic, Particles } from './fx';
+import { EASE, Magnetic, Particles, SectionHeading } from './fx';
 import { SeriesMark } from './Poster';
 
 function LinkedInMark() {
@@ -27,18 +27,18 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollTo } = useSmoothScroll();
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
-  const spacing = useTransform(scrollYProgress, [0, 1], ['0.6em', '0.02em']);
-  const blur = useTransform(scrollYProgress, [0, 1], ['blur(16px)', 'blur(0px)']);
+  const spacing = useTransform(scrollYProgress, [0, 1], ['0.45em', '0.02em']);
+  const blur = useTransform(scrollYProgress, [0, 1], ['blur(14px)', 'blur(0px)']);
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
-  const ctas: { label: string; href: string; primary?: boolean; cursor: string; icon?: ReactNode; color?: string }[] = [
-    {
-      label: "Let's Build",
-      href: `mailto:${profile.email}?subject=${encodeURIComponent('Internship Opportunity — Dishmi Dahara')}`,
-      primary: true,
-      cursor: 'play',
-    },
+  const ctas: { label: string; href: string; cursor: string; icon: ReactNode; color: string }[] = [
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link', icon: <LinkedInMark />, color: '#0A66C2' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link', icon: <SimpleLogo path={siGithub.path} />, color: '#f4f1ec' },
     { label: 'Instagram', href: profile.links.instagram, cursor: 'link', icon: <SimpleLogo path={siInstagram.path} />, color: '#FF0069' },
@@ -51,90 +51,207 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const mailSubject = subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`;
+    const mailBody = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    setSubmitted(true);
+  };
+
+  const resetForm = () => {
+    setName('');
+    setEmail('');
+    setSubject('');
+    setMessage('');
+    setSubmitted(false);
+  };
+
   return (
-    <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
-      <Particles count={36} />
+    <section id="contact" ref={ref} className="relative overflow-hidden border-t border-white/10 pt-20 md:pt-28">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.16),transparent_70%)]" />
+      <Particles count={32} />
 
-      <motion.p
-        className="relative mb-6 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-      >
-        The Next Episode
-      </motion.p>
-      <motion.h2
-        className="relative font-display leading-[0.85] text-bone"
-        style={{ fontSize: 'clamp(3.4rem, 13vw, 12rem)', letterSpacing: spacing, filter: blur, opacity }}
-      >
-        TO BE CONTINUED…
-      </motion.h2>
+      <SectionHeading kicker="Contact" title="Let's Build Something Together" />
 
-      <motion.div
-        className="relative mt-12"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-      >
-        <p className="font-sans text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{profile.displayName.toUpperCase()}</p>
-        <p className="mt-2 text-xs font-semibold tracking-[0.35em] text-mist sm:text-sm">{profile.role.toUpperCase()}</p>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs text-mist transition hover:border-white/30 hover:text-bone"
+      <div className="gutter relative z-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="rounded-2xl border border-white/10 bg-ink-2 p-6 shadow-2xl sm:p-8"
         >
-          <span>{profile.email}</span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-crimson-2">{copied ? 'Copied!' : 'Copy'}</span>
-        </button>
-      </motion.div>
+          <h3 className="font-sans text-xl font-bold tracking-tight text-bone sm:text-2xl">Send a Message</h3>
 
-      <motion.div
-        className="relative mt-10 flex max-w-3xl flex-wrap justify-center gap-3"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        transition={{ staggerChildren: 0.06, delayChildren: 0.3 }}
-      >
-        {ctas.map((c) => (
-          <motion.div key={c.label} variants={{ hidden: { opacity: 0, y: 20, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: EASE } } }}>
-            <Magnetic>
-              <a
-                href={c.href}
-                target={c.href.startsWith('http') ? '_blank' : undefined}
-                rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
-                data-cursor={c.cursor}
-                className={`group flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-bold tracking-[0.12em] transition ${
-                  c.primary
-                    ? 'bg-crimson text-white shadow-[0_0_50px_rgba(229,19,43,0.5)] hover:bg-crimson-2'
-                    : 'border border-white/20 bg-white/[0.03] text-bone hover:border-white/50 hover:bg-white/10'
-                }`}
+          {submitted ? (
+            <div className="mt-6 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-6 text-left">
+              <div className="flex items-center gap-2.5 text-emerald-400">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
+                <span className="font-semibold">Email Draft Ready</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-mist">
+                Your email app was opened with your message addressed to{' '}
+                <span className="font-semibold text-bone">{profile.email}</span>. You can also copy the email address
+                or connect directly via the links alongside.
+              </p>
+              <button
+                type="button"
+                onClick={resetForm}
+                className="mt-4 cursor-pointer rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-bone transition hover:bg-white/[0.12]"
               >
-                {c.primary && <span>▶</span>}
-                {c.icon && (
-                  <span style={{ color: c.color }} className="flex items-center transition-transform duration-300 group-hover:scale-110">
-                    {c.icon}
-                  </span>
-                )}
-                <span>{c.label.toUpperCase()}</span>
-                {!c.primary && <span className="text-smoke transition group-hover:text-bone">↗</span>}
-              </a>
-            </Magnetic>
-          </motion.div>
-        ))}
-      </motion.div>
+                Send Another Message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <div>
+                <label htmlFor="contact-name" className="block text-[11px] font-bold uppercase tracking-[0.2em] text-smoke">
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your full name"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-bone placeholder:text-smoke/70 focus:border-crimson-2/70 focus:bg-white/[0.06] focus:outline-none"
+                />
+              </div>
 
-      <div className="relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
-        <button type="button" onClick={() => scrollTo(0, { offset: 0 })} className="hover:text-bone">
-          ↺ WATCH AGAIN
-        </button>
-        <button type="button" onClick={onReplay} className="hover:text-bone">
-          ▶ REPLAY OPENING
-        </button>
+              <div>
+                <label htmlFor="contact-email" className="block text-[11px] font-bold uppercase tracking-[0.2em] text-smoke">
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-bone placeholder:text-smoke/70 focus:border-crimson-2/70 focus:bg-white/[0.06] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-subject" className="block text-[11px] font-bold uppercase tracking-[0.2em] text-smoke">
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  required
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  placeholder="Project inquiry or discussion"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-bone placeholder:text-smoke/70 focus:border-crimson-2/70 focus:bg-white/[0.06] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="block text-[11px] font-bold uppercase tracking-[0.2em] text-smoke">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Write your message here..."
+                  className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-bone placeholder:text-smoke/70 focus:border-crimson-2/70 focus:bg-white/[0.06] focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-crimson px-6 py-3.5 text-sm font-bold tracking-wide text-white shadow-[0_12px_36px_rgba(229,19,43,0.35)] transition hover:bg-crimson-2"
+              >
+                <Send className="h-4 w-4" />
+                Send Message
+              </button>
+            </form>
+          )}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
+          className="space-y-5 rounded-2xl border border-white/10 bg-ink-2 p-6 sm:p-8"
+        >
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-crimson-2">Direct Contact</p>
+            <h3 className="mt-2 font-display text-3xl uppercase tracking-wide text-bone">{profile.displayName}</h3>
+            <p className="mt-1 text-sm text-mist">{profile.role}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-smoke">
+              <MapPin className="h-3.5 w-3.5 text-crimson-2" />
+              {profile.location}
+            </p>
+          </div>
+
+          <div className="border-t border-white/10 pt-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-smoke">Email</p>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="mt-2 flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs text-mist transition hover:border-white/25 hover:text-bone sm:text-sm"
+            >
+              <span className="truncate font-medium text-bone">{profile.email}</span>
+              <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-crimson-2">
+                {copied ? 'Copied!' : 'Copy'}
+              </span>
+            </button>
+          </div>
+
+          <div className="border-t border-white/10 pt-5">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.26em] text-smoke">Connect Online</p>
+            <div className="flex flex-wrap gap-2.5">
+              {ctas.map((c) => (
+                <Magnetic key={c.label}>
+                  <a
+                    href={c.href}
+                    target={c.href.startsWith('http') ? '_blank' : undefined}
+                    rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
+                    data-cursor={c.cursor}
+                    className="group flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-bold tracking-[0.12em] text-bone transition hover:border-white/40 hover:bg-white/10"
+                  >
+                    <span style={{ color: c.color }} className="flex items-center transition-transform duration-300 group-hover:scale-110">
+                      {c.icon}
+                    </span>
+                    <span>{c.label.toUpperCase()}</span>
+                    <span className="text-smoke transition group-hover:text-bone">↗</span>
+                  </a>
+                </Magnetic>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+      <div className="relative z-10 mt-20 px-4 pb-16 text-center sm:mt-24">
+        <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2">The Next Episode</p>
+        <motion.h2
+          className="font-display leading-[0.85] text-bone"
+          style={{ fontSize: 'clamp(2.8rem, 10vw, 8.5rem)', letterSpacing: spacing, filter: blur, opacity }}
+        >
+          TO BE CONTINUED…
+        </motion.h2>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
+          <button type="button" onClick={() => scrollTo(0, { offset: 0 })} className="cursor-pointer hover:text-bone">
+            ↺ WATCH AGAIN
+          </button>
+          <button type="button" onClick={onReplay} className="cursor-pointer hover:text-bone">
+            ▶ REPLAY OPENING
+          </button>
+        </div>
+      </div>
+
+      <footer className="relative z-10 border-t border-white/5 px-4 py-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
         <div className="mb-2 text-base">
           <SeriesMark />
         </div>
