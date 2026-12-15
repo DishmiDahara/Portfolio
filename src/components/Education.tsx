@@ -36,7 +36,7 @@ export default function Education() {
                             src={edu.logo}
                             alt={`${edu.school} logo`}
                             loading="lazy"
-                            className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
+                            className="h-14 w-14 shrink-0 rounded-lg bg-white object-contain p-1 shadow-md ring-1 ring-white/20 sm:h-16 sm:w-16"
                           />
                         )}
                         <div>

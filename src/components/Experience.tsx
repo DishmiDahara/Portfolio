@@ -51,7 +51,7 @@ export default function Experience() {
                                 src={item.logo}
                                 alt={`${item.company} logo`}
                                 loading="lazy"
-                                className="mt-0.5 h-11 w-11 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
+                                className="mt-0.5 h-14 w-14 shrink-0 rounded-full bg-white object-contain p-1 shadow-md ring-1 ring-white/20"
                               />
                             )}
                             <div>

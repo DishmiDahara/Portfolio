@@ -96,7 +96,7 @@ export default function About() {
                 className="bg-ink-2 p-5"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <dt className="text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{f.k}</dt>
                     <dd className="mt-2 text-base font-semibold text-bone">{f.v}</dd>
@@ -107,7 +107,7 @@ export default function About() {
                       src={f.logo}
                       alt={f.logoAlt ?? f.k}
                       loading="lazy"
-                      className={`h-9 w-9 shrink-0 bg-white object-contain p-0.5 ring-1 ring-white/15 ${f.logoRounded ?? 'rounded-md'}`}
+                      className={`h-14 w-14 shrink-0 bg-white object-contain p-1 shadow-md ring-1 ring-white/20 sm:h-16 sm:w-16 ${f.logoRounded ?? 'rounded-md'}`}
                     />
                   )}
                 </div>
