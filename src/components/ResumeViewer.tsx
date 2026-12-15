@@ -21,7 +21,7 @@ export default function ResumeSection({ onView, onViewTestCases }: { onView: () 
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            CEYPETCO QA &amp; Dev internship, SLIATE IT studies, projects, and {certifications.length} verified certificates — view or download the CV.
+            CEYPETCO QA &amp; Dev internship, SLIATE IT studies, projects, and {certifications.length} verified certificates. View or download the CV.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -125,7 +125,7 @@ export function ResumeSheet() {
             <div key={x.company} className="mb-4">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">
-                  {x.role} — {x.company}
+                  {x.role} · {x.company}
                 </p>
                 <p className="text-xs text-smoke">{x.period}</p>
               </div>

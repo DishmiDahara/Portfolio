@@ -15,7 +15,7 @@ type Props = {
 };
 
 export default function ResumeModal({
-  title = 'The Full Story — CV',
+  title = 'The Full Story (CV)',
   pdfUrl = profile.resumePdf,
   downloadName = profile.resumeFilename,
   showSheetOnMobile = true,

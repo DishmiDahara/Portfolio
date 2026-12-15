@@ -18,7 +18,7 @@ export const profile = {
   intro:
     'IT Undergraduate at SLIATE and Quality Assurance & Software Development Intern at CEYPETCO, passionate about Software Quality Assurance, Full-Stack Web Development (MERN stack, Java Spring Boot & SQL), and AI-driven solutions.',
   aboutLong:
-    'I have hands-on experience developing full-stack applications using Java Spring Boot, the MERN stack (MongoDB, Express.js, React, and Node.js), Socket.IO, MySQL, and AI integrations — alongside contributing to the official website of Ceylon Petroleum Corporation (CEYPETCO) as part of the Quality Assurance team.',
+    'I have hands-on experience developing full-stack applications using Java Spring Boot, the MERN stack (MongoDB, Express.js, React, and Node.js), Socket.IO, MySQL, and AI integrations, alongside contributing to the official website of Ceylon Petroleum Corporation (CEYPETCO) as part of the Quality Assurance team.',
   location: 'Colombo, Western Province, Sri Lanka',
   email: 'daharagajanayaka@gmail.com',
   links: {
@@ -76,7 +76,7 @@ export const education: EducationItem[] = [
     period: 'Technology Stream',
     score: 'Completed',
     highlights: [
-      'G.C.E. Advanced Level (A/L) — Technology Stream',
+      'G.C.E. Advanced Level (A/L) · Technology Stream',
       'G.C.E. Ordinary Level (O/L)',
     ],
     logo: '/assets/vishaka-logo.png',
@@ -227,7 +227,7 @@ export const projects: Project[] = [
     year: '2026',
     genre: 'E-Commerce • Java Spring Boot • MySQL',
     logline:
-      'Full-stack Carpentry Workshop Management System & E-Commerce Web Portal built with React.js, Java Spring Boot REST API, and MySQL — featuring trilingual EN/SI/TA support.',
+      'Full-stack Carpentry Workshop Management System & E-Commerce Web Portal built with React.js, Java Spring Boot REST API, and MySQL, featuring trilingual EN/SI/TA support.',
     stack: ['React.js', 'Java Spring Boot', 'Spring Security', 'MySQL', 'JWT', 'Tailwind CSS'],
     build: [
       'Built a trilingual (English, සිංහල, தமிழ்) customer web portal featuring filterable timber furniture catalogs, carpentry services, project gallery, and online quote requests.',
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Gemini AI'],
     build: [
       'Engineered a full-stack student wellbeing platform using React, Node.js, Express, MongoDB Atlas, and Socket.IO for anonymous peer matchmaking and live counselor chat.',
-      'Integrated real-time facial emotion & sentiment analysis alongside Aura — a trilingual (English, Sinhala, Singlish) conversational wellbeing companion powered by Gemini 2.0 Flash.',
+      'Integrated real-time facial emotion & sentiment analysis alongside Aura, a trilingual (English, Sinhala, Singlish) conversational wellbeing companion powered by Gemini 2.0 Flash.',
     ],
     features: [
       'Real-time AI facial camera emotion & sentiment analyzer',
@@ -289,7 +289,7 @@ export const projects: Project[] = [
     year: '2026',
     genre: 'Software QA • STLC • Defect Tracking',
     logline:
-      'Web-based Software Testing and Defect Management System supporting the complete STLC — from requirements & test execution to defect lifecycle and RTM reporting.',
+      'Web-based Software Testing and Defect Management System supporting the complete STLC, from requirements & test execution to defect lifecycle and RTM reporting.',
     stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth', 'Postman', 'Selenium'],
     build: [
       'Architected a three-tier client-server QA platform in React, Node.js, Express, and MongoDB supporting System Admin, QA Engineer, and Developer roles.',
@@ -315,7 +315,7 @@ export const projects: Project[] = [
   },
   {
     id: 'portfolio-series',
-    title: 'Dishmi — The Portfolio',
+    title: 'Dishmi | The Portfolio',
     year: '2026',
     genre: 'Frontend • TypeScript • Framer Motion',
     logline:
@@ -504,27 +504,27 @@ export const skillEvidence: Record<string, string[]> = {
   'Defect Lifecycle': ['QA Management Suite (GitHub)'],
   Postman: ['QA Management Suite (GitHub)'],
   Selenium: ['QA Management Suite (GitHub)'],
-  'API Security': ["APIsec University — API Security Fundamentals '25"],
+  'API Security': ["APIsec University · API Security Fundamentals '25"],
   'JWT Authentication': ['Vadu Maduwa', 'QA Management Suite'],
   'Spring Security': ['Vadu Maduwa Carpentry System (GitHub)'],
-  'Microsoft Azure Concepts': ['Microsoft — Introduction to Cloud Infrastructure'],
-  'Cloud Computing': ['Microsoft', '10Pearls University — Cloud Computing Basics'],
+  'Microsoft Azure Concepts': ['Microsoft · Introduction to Cloud Infrastructure'],
+  'Cloud Computing': ['Microsoft', '10Pearls University · Cloud Computing Basics'],
   'React.js': ['Vadu Maduwa', 'MindSpace', 'QA Management Suite'],
   JavaScript: ['All 3 GitHub Repositories', 'University of Moratuwa Front-End'],
   'Tailwind CSS': ['Vadu Maduwa Carpentry System'],
-  'HTML5 & CSS3': ['University of Moratuwa — Front-End & Web Design'],
-  'Web Design': ['University of Moratuwa — Web Design for Beginners'],
+  'HTML5 & CSS3': ['University of Moratuwa · Front-End & Web Design'],
+  'Web Design': ['University of Moratuwa · Web Design for Beginners'],
   'Java & Spring Boot': ['Vadu Maduwa Carpentry System (GitHub)'],
   'Node.js': ['MindSpace', 'QA Management Suite'],
   'Express.js': ['MindSpace', 'QA Management Suite'],
-  Python: ['Cisco — Python Essentials 1', 'University of Moratuwa — Python for Beginners'],
+  Python: ['Cisco · Python Essentials 1', 'University of Moratuwa · Python for Beginners'],
   'Socket.IO': ['MindSpace Anonymous Peer & Counselor Chat'],
   MySQL: ['Vadu Maduwa Carpentry System'],
   'MongoDB Atlas': ['MindSpace', 'QA Management Suite'],
   'Spring Data JPA': ['Vadu Maduwa Carpentry System'],
   'Google Gemini AI': ['MindSpace Aura Trilingual AI Companion'],
-  'AI Ethics': ['Kaggle — Intro to AI Ethics'],
-  'Project Management': ['MindLuster — Effective Project Management'],
+  'AI Ethics': ['Kaggle · Intro to AI Ethics'],
+  'Project Management': ['MindLuster · Effective Project Management'],
   'Git & GitHub': ['github.com/DishmiDahara'],
 };
 
@@ -558,7 +558,7 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Production & GitHub',
     title: 'Five Projects',
     lines: [
-      'CEYPETCO Official Website (ceypetco.gov.lk) — QA Team',
+      'CEYPETCO Official Website (ceypetco.gov.lk) · QA Team',
       'Vadu Maduwa · MindSpace · QA Management Suite · This Portfolio',
     ],
   },

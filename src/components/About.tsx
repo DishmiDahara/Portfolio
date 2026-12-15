@@ -21,7 +21,7 @@ export default function About() {
     },
     {
       k: 'Education',
-      v: `${education[0].shortSchool} — IT`,
+      v: `${education[0].shortSchool} · IT`,
       s: education[0].period,
       logo: '/assets/sliate-logo.jpg',
       logoAlt: 'SLIATE logo',
@@ -81,7 +81,7 @@ export default function About() {
             “{profile.intro}”
           </motion.p>
           <p className="mt-4 text-sm leading-relaxed text-mist">{profile.aboutLong}</p>
-          <p className="mt-2 text-xs font-semibold tracking-wider text-smoke">— {profile.fullName}</p>
+          <p className="mt-2 text-xs font-semibold tracking-wider text-smoke">{profile.fullName}</p>
 
           <motion.dl
             className="mt-8 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
