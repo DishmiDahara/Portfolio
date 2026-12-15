@@ -56,16 +56,14 @@ export type EducationItem = {
 
 export const education: EducationItem[] = [
   {
-    school: 'Sri Lanka Institute of Advanced Technological Education (SLIATE)',
+    school: 'Advanced Technological Institute (ATI), Dehiwala - SLIATE',
     shortSchool: 'SLIATE',
-    place: 'Sri Lanka',
+    place: 'Dehiwala / Colombo, Sri Lanka',
     degree: 'Higher National Diploma in Information Technology (HNDIT)',
-    period: '2026 – Present',
+    period: '2024 - 2026',
     score: 'IT Undergraduate',
     highlights: [
-      'Software Quality Assurance & Testing concepts',
-      'Full-Stack Web Development (MERN Stack & Java)',
-      'Database Management & SQL',
+      'NVQ Level 6 Equivalent',
     ],
     logo: '/assets/sliate-logo.jpg',
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
