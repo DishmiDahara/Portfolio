@@ -144,14 +144,36 @@ export type ExtracurricularItem = {
   id: string;
   title: string;
   organization: string;
+  location?: string;
   period: string;
+  roleBadge?: string;
   description: string;
+  outcome?: string;
   tags: string[];
   link?: string;
+  images?: { src: string; alt: string }[];
   palette: Palette;
 };
 
 export const extracurricularActivities: ExtracurricularItem[] = [
+  {
+    id: '99x-exposure-visit',
+    title: 'SLIATE HNDIT Industry Exposure Visit – 99x',
+    organization: '99x',
+    location: 'Colombo, Sri Lanka',
+    period: '2026',
+    roleBadge: 'Student Representative & Active Participant',
+    description:
+      'Represented SLIATE HNDIT batch, participated in interactive Q&A sessions on automated testing frameworks, and analyzed 99x enterprise QA deployment models.',
+    outcome:
+      'Gained practical understanding of automated testing pipelines (Selenium/Cypress), continuous integration (CI/CD), and Quality Assurance standards in commercial software products.',
+    tags: ['Quality Engineering', 'Test Automation', 'QA Standards', 'Agile Operations', 'CI/CD Pipelines'],
+    images: [
+      { src: '/assets/99x-visit-solo.jpg', alt: 'Dishmi at 99x industry exposure visit' },
+      { src: '/assets/99x-visit-group.jpg', alt: 'SLIATE HNDIT batch group photo at 99x' },
+    ],
+    palette: { from: '#240819', via: '#5b133d', to: '#07070c', accent: '#ff4d8d' },
+  },
   {
     id: 'open-source-github',
     title: 'Open-Source & Self-Directed Full-Stack Building',
