@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { CheckCircle2, Copy, Check, Mail, MapPin, Send } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Send } from 'lucide-react';
 import { siGithub, siInstagram } from 'simple-icons';
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
@@ -32,6 +32,8 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
   const spacing = useTransform(scrollYProgress, [0, 1], ['0.4em', '0.02em']);
@@ -51,12 +53,49 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const mailSubject = subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`;
-    const mailBody = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setErrorMsg(null);
+
+    try {
+      const mailSubject = subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`;
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          _subject: mailSubject,
+          subject: mailSubject,
+          message: message.trim(),
+          _captcha: 'false',
+          _template: 'table',
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
+      const ok = res.ok && (data?.success === true || data?.success === 'true');
+
+      if (ok) {
+        setSubmitted(true);
+      } else if (data?.message?.toLowerCase().includes('activation')) {
+        setErrorMsg(
+          `One-time verification needed: Check ${profile.email} (Inbox or Spam) and click the "Activate Form" link from FormSubmit, then click Send Message again.`,
+        );
+      } else {
+        setErrorMsg(data?.message || 'Unable to send right now. Please try again or use your email app below.');
+      }
+    } catch {
+      setErrorMsg('Network error while sending. Please check your connection or use your email app below.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const resetForm = () => {
@@ -65,7 +104,12 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     setSubject('');
     setMessage('');
     setSubmitted(false);
+    setErrorMsg(null);
   };
+
+  const mailtoFallback = `mailto:${profile.email}?subject=${encodeURIComponent(
+    subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`,
+  )}&body=${encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`)}`;
 
   return (
     <section id="contact" ref={ref} className="relative overflow-hidden border-t border-white/10 pt-16 md:pt-20">
@@ -107,10 +151,10 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
               <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-5 text-left">
                 <div className="flex items-center gap-2 text-emerald-400">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span className="text-sm font-semibold">Email Draft Ready</span>
+                  <span className="text-sm font-semibold">Message Sent!</span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-mist">
-                  Your email client opened with your message addressed to{' '}
+                  Thank you! Your message has been sent directly to{' '}
                   <span className="font-semibold text-bone">{profile.email}</span>.
                 </p>
                 <button
@@ -184,12 +228,39 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
                   />
                 </div>
 
+                {errorMsg && (
+                  <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                      <div>
+                        <p>{errorMsg}</p>
+                        <a
+                          href={mailtoFallback}
+                          className="mt-1.5 inline-block font-semibold text-white underline underline-offset-2 hover:text-crimson-2"
+                        >
+                          Open Email App Instead ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-crimson to-crimson-2 px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_8px_28px_rgba(229,19,43,0.35)] transition hover:brightness-110 sm:text-sm"
+                  disabled={sending}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-crimson to-crimson-2 px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_8px_28px_rgba(229,19,43,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  Send Message
+                  {sending ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-3.5 w-3.5" />
+                      Send Message
+                    </>
+                  )}
                 </button>
               </form>
             )}
