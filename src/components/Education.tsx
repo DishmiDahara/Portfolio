@@ -20,34 +20,37 @@ export default function Education() {
             >
               <Tilt max={5} className="h-full">
                 <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-2">
-                  <PosterBackdrop palette={edu.palette} className="border-b border-white/10 px-6 py-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bone">
-                        <GraduationCap className="h-3.5 w-3.5 text-crimson-2" />
-                        {edu.shortSchool}
+                  <div className="relative overflow-hidden border-b border-white/10 px-6 py-5">
+                    <PosterBackdrop palette={edu.palette} className="pointer-events-none" />
+                    <div className="relative z-10">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bone">
+                          <GraduationCap className="h-3.5 w-3.5 text-crimson-2" />
+                          {edu.shortSchool}
+                        </div>
+                        <span className="font-mono text-xs text-mist">{edu.period}</span>
                       </div>
-                      <span className="font-mono text-xs text-mist">{edu.period}</span>
-                    </div>
-                    <div className="mt-4 flex items-center gap-3.5">
-                      {edu.logo && (
-                        <img
-                          src={edu.logo}
-                          alt={`${edu.school} logo`}
-                          loading="lazy"
-                          className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
-                        />
-                      )}
-                      <div>
-                        <h3 className="font-display text-2xl leading-tight uppercase tracking-wide text-bone">
-                          {edu.school}
-                        </h3>
-                        <div className="mt-1 flex items-center gap-1.5 text-xs text-mist/90">
-                          <MapPin className="h-3.5 w-3.5 text-crimson-2" />
-                          {edu.place}
+                      <div className="mt-4 flex items-center gap-3.5">
+                        {edu.logo && (
+                          <img
+                            src={edu.logo}
+                            alt={`${edu.school} logo`}
+                            loading="lazy"
+                            className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
+                          />
+                        )}
+                        <div>
+                          <h3 className="font-display text-2xl leading-tight uppercase tracking-wide text-bone">
+                            {edu.school}
+                          </h3>
+                          <div className="mt-1 flex items-center gap-1.5 text-xs text-mist/90">
+                            <MapPin className="h-3.5 w-3.5 text-crimson-2" />
+                            {edu.place}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </PosterBackdrop>
+                  </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>

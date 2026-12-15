@@ -174,27 +174,6 @@ export const extracurricularActivities: ExtracurricularItem[] = [
     ],
     palette: { from: '#240819', via: '#5b133d', to: '#07070c', accent: '#ff4d8d' },
   },
-  {
-    id: 'open-source-github',
-    title: 'Open-Source & Self-Directed Full-Stack Building',
-    organization: 'GitHub (@DishmiDahara)',
-    period: '2026 – Present',
-    description:
-      'Building and publishing full-stack web applications and QA tools on GitHub beyond coursework — including Vadu Maduwa, MindSpace, and QA Management Suite.',
-    tags: ['Open Source', 'GitHub', 'MERN & Spring Boot'],
-    link: 'https://github.com/DishmiDahara',
-    palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
-  },
-  {
-    id: 'continuous-upskilling',
-    title: 'Cross-Domain Technical Upskilling',
-    organization: 'APIsec · Cisco · Microsoft · UoM CODL · Kaggle',
-    period: '2025 – 2026',
-    description:
-      'Actively completing external certifications in API Security, Python, Front-End Web Development, Cloud Infrastructure, AI Ethics, and Project Management.',
-    tags: ['API Security', 'Cloud', 'AI Ethics', 'Web Dev'],
-    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
-  },
 ];
 
 export type Metric = { value: string; label: string };
