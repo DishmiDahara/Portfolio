@@ -45,13 +45,23 @@ export default function Experience() {
                     <div className="flex flex-col justify-between p-6 md:p-8 lg:p-10">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div>
-                            <div className="text-[11px] font-bold uppercase tracking-[0.26em] text-crimson-2">
-                              {item.company}
+                          <div className="flex items-start gap-3.5">
+                            {item.logo && (
+                              <img
+                                src={item.logo}
+                                alt={`${item.company} logo`}
+                                loading="lazy"
+                                className="mt-0.5 h-11 w-11 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
+                              />
+                            )}
+                            <div>
+                              <div className="text-[11px] font-bold uppercase tracking-[0.26em] text-crimson-2">
+                                {item.company}
+                              </div>
+                              <h3 className="mt-1 font-display text-3xl uppercase tracking-wide text-bone md:text-4xl">
+                                {item.role}
+                              </h3>
                             </div>
-                            <h3 className="mt-1 font-display text-3xl uppercase tracking-wide text-bone md:text-4xl">
-                              {item.role}
-                            </h3>
                           </div>
                           <div className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2 text-right">
                             <div className="font-mono text-xs font-semibold text-bone">{item.period}</div>

@@ -28,12 +28,24 @@ export default function Education() {
                       </div>
                       <span className="font-mono text-xs text-mist">{edu.period}</span>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl uppercase tracking-wide text-bone">
-                      {edu.school}
-                    </h3>
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-mist/90">
-                      <MapPin className="h-3.5 w-3.5 text-crimson-2" />
-                      {edu.place}
+                    <div className="mt-4 flex items-center gap-3.5">
+                      {edu.logo && (
+                        <img
+                          src={edu.logo}
+                          alt={`${edu.school} logo`}
+                          loading="lazy"
+                          className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5 shadow-md ring-1 ring-white/20"
+                        />
+                      )}
+                      <div>
+                        <h3 className="font-display text-2xl leading-tight uppercase tracking-wide text-bone">
+                          {edu.school}
+                        </h3>
+                        <div className="mt-1 flex items-center gap-1.5 text-xs text-mist/90">
+                          <MapPin className="h-3.5 w-3.5 text-crimson-2" />
+                          {edu.place}
+                        </div>
+                      </div>
                     </div>
                   </PosterBackdrop>
 

@@ -52,6 +52,7 @@ export type EducationItem = {
   period: string;
   score: string;
   highlights: string[];
+  logo?: string;
   palette: Palette;
 };
 
@@ -68,6 +69,7 @@ export const education: EducationItem[] = [
       'Full-Stack Web Development (MERN Stack & Java)',
       'Database Management & SQL',
     ],
+    logo: '/assets/sliate-logo.jpg',
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
   },
   {
@@ -81,6 +83,7 @@ export const education: EducationItem[] = [
       'G.C.E. Advanced Level (A/L) — Technology Stream',
       'G.C.E. Ordinary Level (O/L)',
     ],
+    logo: '/assets/vishaka-logo.png',
     palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
   },
   {
@@ -93,6 +96,7 @@ export const education: EducationItem[] = [
     highlights: [
       'English language and professional communication',
     ],
+    logo: '/assets/britishway-logo.jpg',
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
   },
 ];
@@ -109,6 +113,7 @@ export type ExperienceItem = {
   skills: string[];
   link?: string;
   image?: string;
+  logo?: string;
   palette: Palette;
 };
 
@@ -130,6 +135,7 @@ export const experience: ExperienceItem[] = [
     skills: ['Quality Assurance Testing', 'Quality Assurance', 'Software Development'],
     link: 'https://ceypetco.gov.lk/',
     image: '/projects/ceypetco-web.webp',
+    logo: '/assets/ceypetco-logo.png',
     palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
   },
 ];
