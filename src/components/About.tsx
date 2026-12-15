@@ -3,10 +3,35 @@ import { education, experience, profile } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
-  const facts = [
-    { k: 'Current Role', v: experience[0].role, s: `CEYPETCO · ${experience[0].period}` },
-    { k: 'Education', v: `${education[0].shortSchool} — IT`, s: education[0].period },
-    { k: 'Tech Stack', v: 'Java · MERN · SQL', s: 'HTML, CSS, JavaScript & Python' },
+  const facts: Array<{
+    k: string;
+    v: string;
+    s: string;
+    logo?: string;
+    logoAlt?: string;
+    logoRounded?: string;
+  }> = [
+    {
+      k: 'Current Role',
+      v: experience[0].role,
+      s: `CEYPETCO · ${experience[0].period}`,
+      logo: '/assets/ceypetco-logo.webp',
+      logoAlt: 'CEYPETCO logo',
+      logoRounded: 'rounded-full',
+    },
+    {
+      k: 'Education',
+      v: `${education[0].shortSchool} — IT`,
+      s: education[0].period,
+      logo: '/assets/sliate-logo.png',
+      logoAlt: 'SLIATE logo',
+      logoRounded: 'rounded-md',
+    },
+    {
+      k: 'Professional Focus',
+      v: 'Quality Assurance & Software Development',
+      s: 'Building reliable and user-friendly web applications.',
+    },
     { k: 'Based in', v: profile.location, s: 'On-site Colombo' },
   ];
 
@@ -71,9 +96,21 @@ export default function About() {
                 className="bg-ink-2 p-5"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
               >
-                <dt className="text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{f.k}</dt>
-                <dd className="mt-2 text-base font-semibold text-bone">{f.v}</dd>
-                <dd className="mt-0.5 text-xs text-mist">{f.s}</dd>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{f.k}</dt>
+                    <dd className="mt-2 text-base font-semibold text-bone">{f.v}</dd>
+                    <dd className="mt-0.5 text-xs text-mist">{f.s}</dd>
+                  </div>
+                  {f.logo && (
+                    <img
+                      src={f.logo}
+                      alt={f.logoAlt ?? f.k}
+                      loading="lazy"
+                      className={`h-9 w-9 shrink-0 bg-white object-contain p-0.5 ring-1 ring-white/15 ${f.logoRounded ?? 'rounded-md'}`}
+                    />
+                  )}
+                </div>
               </motion.div>
             ))}
           </motion.dl>
