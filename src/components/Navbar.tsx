@@ -68,7 +68,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
           <button type="button" onClick={() => go('top')} className="text-[22px]" aria-label="Back to top">
             <SeriesMark />
           </button>
-          <nav className="hidden items-center gap-5 lg:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-3.5 lg:flex xl:gap-5" aria-label="Sections">
             <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
             {order.map((id) => (
               <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
@@ -176,7 +176,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
 
 function NavLink({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`relative whitespace-nowrap text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
+    <button type="button" onClick={onClick} className={`relative whitespace-nowrap text-[12px] font-medium transition xl:text-[13px] ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
       {label}
       {active && <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />}
     </button>

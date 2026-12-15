@@ -10,11 +10,12 @@ import { RailButtons } from './Rail';
 
 const GLYPHS: Record<SectionId, string> = {
   about: 'D',
-  journey: 'S01',
+  experience: 'QA',
   originals: '5',
-  picks: '10',
+  education: 'ED',
+  certifications: '9',
   skills: '{ }',
-  moments: '★',
+  extracurricular: '★',
   story: 'CV',
 };
 

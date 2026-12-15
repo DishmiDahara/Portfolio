@@ -10,11 +10,12 @@ import Hero from './components/Hero';
 import ContinueWatching from './components/ContinueWatching';
 import Scene from './components/Scene';
 import About from './components/About';
-import Seasons from './components/Seasons';
+import Experience from './components/Experience';
 import Originals from './components/Originals';
-import TopPicks from './components/TopPicks';
+import Education from './components/Education';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
+import Extracurricular from './components/Extracurricular';
 import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
@@ -95,11 +96,12 @@ function Series() {
 
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
-    journey: <Seasons />,
+    experience: <Experience />,
     originals: <Originals onOpen={setProject} />,
-    picks: <TopPicks />,
+    education: <Education />,
+    certifications: <Achievements />,
     skills: <Skills />,
-    moments: <Achievements />,
+    extracurricular: <Extracurricular />,
     story: <ResumeSection onView={() => setPdfModal('cv')} onViewTestCases={() => setPdfModal('test-cases')} />,
   };
 

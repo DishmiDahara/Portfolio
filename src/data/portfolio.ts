@@ -44,7 +44,18 @@ export const profile = {
   ],
 };
 
-export const education = [
+export type EducationItem = {
+  school: string;
+  shortSchool: string;
+  place: string;
+  degree: string;
+  period: string;
+  score: string;
+  highlights: string[];
+  palette: Palette;
+};
+
+export const education: EducationItem[] = [
   {
     school: 'Sri Lanka Institute of Advanced Technological Education (SLIATE)',
     shortSchool: 'SLIATE',
@@ -52,14 +63,25 @@ export const education = [
     degree: 'Information Technology (HNDIT)',
     period: '2026 – Present',
     score: 'IT Undergraduate',
+    highlights: [
+      'Software Quality Assurance & Testing concepts',
+      'Full-Stack Web Development (MERN Stack & Java)',
+      'Database Management & SQL',
+    ],
+    palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
   },
   {
     school: "Badulla Vishaka Girls' High School",
     shortSchool: "Badulla Vishaka Girls' High School",
     place: 'Badulla, Sri Lanka',
-    degree: 'G.C.E. Ordinary Level (O/L) & G.C.E. Advanced Level (A/L) — Technology Stream',
-    period: 'Secondary Education',
-    score: 'Technology Stream',
+    degree: 'G.C.E. Ordinary Level (O/L) & G.C.E. Advanced Level (A/L)',
+    period: 'Technology Stream',
+    score: 'Secondary Education',
+    highlights: [
+      'G.C.E. Advanced Level (A/L) — Technology Stream',
+      'G.C.E. Ordinary Level (O/L)',
+    ],
+    palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' },
   },
   {
     school: 'Britishway English Academy Sri Lanka',
@@ -68,20 +90,82 @@ export const education = [
     degree: 'English',
     period: 'Mar 2023 – May 2023',
     score: 'Certificate Course',
+    highlights: [
+      'English language and professional communication',
+    ],
+    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
   },
 ];
 
-export const experience = [
+export type ExperienceItem = {
+  id: string;
+  company: string;
+  role: string;
+  type: string;
+  place: string;
+  period: string;
+  summary: string;
+  points: string[];
+  skills: string[];
+  link?: string;
+  image?: string;
+  palette: Palette;
+};
+
+export const experience: ExperienceItem[] = [
   {
+    id: 'ceypetco-intern',
     company: 'CEYPETCO (Ceylon Petroleum Corporation)',
     role: 'Quality Assurance & Software Development Intern',
-    place: 'Colombo, Western Province, Sri Lanka · On-site',
+    type: 'Internship · On-site',
+    place: 'Colombo, Western Province, Sri Lanka',
     period: 'Sep 2026 – Present',
+    summary:
+      'Contributing to the official website development project of Ceylon Petroleum Corporation (ceypetco.gov.lk) as part of the Quality Assurance team.',
     points: [
       'Contributed to the official website development project of Ceylon Petroleum Corporation (ceypetco.gov.lk) as part of the Quality Assurance team.',
       'Applied software quality assurance and testing practices on a live national corporate platform alongside software engineering and cybersecurity teammates.',
       'Strengthened practical experience in corporate QA workflows, software development, and cross-functional teamwork.',
     ],
+    skills: ['Quality Assurance Testing', 'Quality Assurance', 'Software Development'],
+    link: 'https://ceypetco.gov.lk/',
+    image: '/projects/ceypetco-web.webp',
+    palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
+  },
+];
+
+export type ExtracurricularItem = {
+  id: string;
+  title: string;
+  organization: string;
+  period: string;
+  description: string;
+  tags: string[];
+  link?: string;
+  palette: Palette;
+};
+
+export const extracurricularActivities: ExtracurricularItem[] = [
+  {
+    id: 'open-source-github',
+    title: 'Open-Source & Self-Directed Full-Stack Building',
+    organization: 'GitHub (@DishmiDahara)',
+    period: '2026 – Present',
+    description:
+      'Building and publishing full-stack web applications and QA tools on GitHub beyond coursework — including Vadu Maduwa, MindSpace, and QA Management Suite.',
+    tags: ['Open Source', 'GitHub', 'MERN & Spring Boot'],
+    link: 'https://github.com/DishmiDahara',
+    palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
+  },
+  {
+    id: 'continuous-upskilling',
+    title: 'Cross-Domain Technical Upskilling',
+    organization: 'APIsec · Cisco · Microsoft · UoM CODL · Kaggle',
+    period: '2025 – 2026',
+    description:
+      'Actively completing external certifications in API Security, Python, Front-End Web Development, Cloud Infrastructure, AI Ethics, and Project Management.',
+    tags: ['API Security', 'Cloud', 'AI Ethics', 'Web Dev'],
+    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
   },
 ];
 
@@ -236,12 +320,12 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'Lenis', 'Vite'],
     build: [
       'Engineered an interactive portfolio featuring an animated opening sequence, four audience-tailored viewer profiles (Dishmi, Recruiter, Developer, QA Lead), and scroll-choreographed sections.',
-      'Integrated a live QA Methodology Lab (STLC, BVA/EP, test case explorer, defect report), an interactive certificate lightbox for 9 verified credentials, and an inline CV PDF modal.',
+      'Integrated a certificate lightbox for 9 verified credentials, custom logo & brand icons, and an inline CV PDF modal.',
     ],
     features: [
       'Opening title sequence & dynamic viewer profile reordering',
       'Scroll-pinned Projects showcase & shared-element project modals',
-      'Interactive QA Methodology Lab & certificate lightbox viewer',
+      'Interactive certificate lightbox viewer',
       'Code-split CV PDF viewer & responsive mobile experience',
     ],
     metrics: [
@@ -255,56 +339,6 @@ export const projects: Project[] = [
     image: '/projects/portfolio-series.webp',
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'tenants',
-  },
-];
-
-export type Achievement = {
-  id: string;
-  title: string;
-  org: string;
-  detail: string;
-  laurel: string;
-  link?: string;
-};
-
-export const achievements: Achievement[] = [
-  {
-    id: 'ceypetco-qa',
-    title: 'CEYPETCO QA',
-    org: 'ceypetco.gov.lk',
-    detail: 'Contributed to the Quality Assurance team for the official website of Ceylon Petroleum Corporation in Colombo.',
-    laurel: 'Live Production',
-    link: 'https://ceypetco.gov.lk/',
-  },
-  {
-    id: 'apisec',
-    title: 'API Security',
-    org: 'APIsec University',
-    detail: "Completed API Security Fundamentals '25 (Credly verified) covering API security, cybersecurity, and web app security.",
-    laurel: 'May 2025',
-    link: 'https://www.credly.com/badges/1e97912c-a6ad-4cad-a3f2-c1953b1686a9',
-  },
-  {
-    id: 'cert-suite',
-    title: '9 Credentials',
-    org: 'Cisco · Microsoft · UoM',
-    detail: 'Verified certificates across Python, Front-End Web Dev, Web Design, Cloud Infrastructure, AI Ethics, and Project Management.',
-    laurel: 'Certified Learning',
-  },
-  {
-    id: 'github-live',
-    title: 'Live Apps',
-    org: 'GitHub & Vercel',
-    detail: 'Publicly shipped Vadu Maduwa (Java Spring Boot + React), MindSpace (MERN + AI), and QA Management Suite.',
-    laurel: 'Open Source',
-    link: 'https://github.com/DishmiDahara',
-  },
-  {
-    id: 'sliate',
-    title: 'SLIATE IT',
-    org: 'Information Technology',
-    detail: 'IT undergraduate at Sri Lanka Institute of Advanced Technological Education (SLIATE), building strong CS and QA foundations.',
-    laurel: '2026 – Present',
   },
 ];
 
@@ -491,155 +525,11 @@ export const skillEvidence: Record<string, string[]> = {
   'Git & GitHub': ['github.com/DishmiDahara'],
 };
 
-export type Episode = {
-  code: string;
-  title: string;
-  description: string;
-  tags: string[];
-  runtime: string;
-  palette: Palette;
-};
-
-export type Season = {
-  number: number;
-  title: string;
-  period: string;
-  synopsis: string;
-  episodes: Episode[];
-};
-
-const crimson: Palette = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
-const amber: Palette = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
-const ocean: Palette = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
-const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
-const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
-
-export const seasons: Season[] = [
-  {
-    number: 1,
-    title: 'Early Foundations',
-    period: 'Badulla & English Academy',
-    synopsis: 'Secondary studies in the Technology Stream at Badulla Vishaka Girls’ High School and communication training.',
-    episodes: [
-      {
-        code: 'S01 E01',
-        title: 'Technology Stream',
-        description:
-          "Completed G.C.E. Ordinary Level (O/L) and G.C.E. Advanced Level (A/L) in the Technology Stream at Badulla Vishaka Girls' High School.",
-        tags: ['G.C.E. O/L', 'G.C.E. A/L', 'Technology Stream'],
-        runtime: "Badulla Vishaka Girls' High School",
-        palette: amber,
-      },
-      {
-        code: 'S01 E02',
-        title: 'Communication Foundations',
-        description: 'Completed English studies at Britishway English Academy Sri Lanka.',
-        tags: ['English', 'Communication'],
-        runtime: 'Mar 2023 – May 2023',
-        palette: violet,
-      },
-    ],
-  },
-  {
-    number: 2,
-    title: 'Certifications & Tech Stack',
-    period: '2025 – 2026',
-    synopsis: 'Building verified foundations in Python, Web Development, API Security, Cloud Infrastructure, AI Ethics, and Project Management.',
-    episodes: [
-      {
-        code: 'S02 E01',
-        title: 'Python & Web Foundations',
-        description:
-          'Earned Cisco Python Essentials 1 and University of Moratuwa CODL certificates in Front-End Web Development, Web Design, and Python.',
-        tags: ['Cisco', 'UoM CODL', 'Python', 'Front-End'],
-        runtime: '2025',
-        palette: jade,
-      },
-      {
-        code: 'S02 E02',
-        title: 'Security, Cloud & AI Ethics',
-        description:
-          "Completed API Security Fundamentals '25 (APIsec University), Microsoft Cloud Infrastructure concepts, 10Pearls Cloud Computing Basics, and Kaggle Intro to AI Ethics.",
-        tags: ['APIsec', 'Microsoft', '10Pearls', 'Kaggle'],
-        runtime: '2025 – 2026',
-        palette: ocean,
-      },
-    ],
-  },
-  {
-    number: 3,
-    title: 'SLIATE & GitHub Builds',
-    period: '2026 – Present',
-    synopsis: 'Information Technology at SLIATE alongside shipping full-stack GitHub projects in Java Spring Boot, MERN, AI, and QA.',
-    episodes: [
-      {
-        code: 'S03 E01',
-        title: 'Vadu Maduwa & MindSpace',
-        description:
-          'Shipped Vadu Maduwa (React + Java Spring Boot + MySQL, trilingual EN/SI/TA) and MindSpace (MERN + Socket.IO + Gemini AI), both live on Vercel.',
-        tags: ['Java Spring Boot', 'MERN', 'Gemini AI', 'Vercel'],
-        runtime: 'GitHub · 2026',
-        palette: amber,
-      },
-      {
-        code: 'S03 E02',
-        title: 'QA Management Suite',
-        description:
-          'Built a three-tier MERN STLC testing and defect management platform with test execution runners, one-click bug filing, and RTM reporting.',
-        tags: ['STLC', 'RTM', 'Postman', 'Selenium'],
-        runtime: 'GitHub · 2026',
-        palette: jade,
-      },
-    ],
-  },
-  {
-    number: 4,
-    title: 'CEYPETCO Internship',
-    period: 'Sep 2026 – Present',
-    synopsis: 'Quality Assurance & Software Development Intern at Ceylon Petroleum Corporation (CEYPETCO), Colombo.',
-    episodes: [
-      {
-        code: 'S04 E01',
-        title: 'Official CEYPETCO Website',
-        description:
-          'Contributed to the official website development project of Ceylon Petroleum Corporation (ceypetco.gov.lk) as part of the Quality Assurance team.',
-        tags: ['CEYPETCO', 'Quality Assurance', 'ceypetco.gov.lk'],
-        runtime: 'Sep 2026 – Present',
-        palette: crimson,
-      },
-      {
-        code: 'S04 E02',
-        title: 'Cross-Functional Quality',
-        description:
-          'Collaborated on-site in Colombo with Software Engineering and Cybersecurity teammates to deliver reliable digital solutions.',
-        tags: ['Software Testing', 'Teamwork', 'On-site Colombo'],
-        runtime: 'Ongoing',
-        palette: ocean,
-      },
-    ],
-  },
-];
-
-export type TopPick = { label: string; title: string; detail: string; palette: Palette };
-
-export const topPicks: TopPick[] = [
-  { label: 'Current role', title: 'CEYPETCO', detail: 'QA & Software Dev Intern (Colombo)', palette: crimson },
-  { label: 'Live corporate', title: 'ceypetco.gov.lk', detail: 'Official website QA team', palette: ocean },
-  { label: 'GitHub · Live', title: 'Vadu Maduwa', detail: 'React + Java Spring Boot + MySQL', palette: amber },
-  { label: 'GitHub · Live', title: 'MindSpace', detail: 'MERN + Socket.IO + Gemini AI', palette: ocean },
-  { label: 'GitHub · QA', title: 'QA Suite', detail: 'STLC, Test Runner & RTM platform', palette: jade },
-  { label: 'University', title: 'SLIATE IT', detail: 'IT Undergraduate (2026 – Present)', palette: violet },
-  { label: 'Security badge', title: 'API Security', detail: "APIsec University '25 (Credly)", palette: crimson },
-  { label: 'Programming', title: 'Python & Java', detail: 'Cisco, UoM & Spring Boot', palette: jade },
-  { label: 'Cloud', title: 'Azure & Cloud', detail: 'Microsoft & 10Pearls certified', palette: violet },
-  { label: 'AI focus', title: 'AI Ethics', detail: 'Kaggle & Gemini 2.0 integration', palette: amber },
-];
-
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
 
 export const introSlides: IntroSlide[] = [
   {
-    kicker: 'Current Role',
+    kicker: 'Experience',
     title: 'CEYPETCO',
     lines: ['Quality Assurance & Software Development Intern', 'Colombo, Western Province, Sri Lanka · On-site'],
     chips: ['ceypetco.gov.lk', 'QA Team', 'Software Development'],
@@ -672,7 +562,7 @@ export const introSlides: IntroSlide[] = [
 ];
 
 export type ProfileId = 'dishmi' | 'recruiter' | 'developer' | 'qalead';
-export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'about' | 'experience' | 'originals' | 'education' | 'certifications' | 'skills' | 'extracurricular' | 'story';
 
 export const viewerProfiles: {
   id: ProfileId;
@@ -684,39 +574,46 @@ export const viewerProfiles: {
   {
     id: 'dishmi',
     name: 'Dishmi',
-    blurb: 'The full series, in order',
+    blurb: 'The full portfolio, in order',
     color: '#e5132b',
-    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
+    order: ['about', 'experience', 'originals', 'education', 'certifications', 'skills', 'extracurricular', 'story'],
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
-    blurb: 'CV, credentials & experience first',
+    blurb: 'CV, experience & certifications first',
     color: '#4cc9ff',
-    order: ['story', 'moments', 'originals', 'skills', 'about', 'journey', 'picks'],
+    order: ['story', 'experience', 'certifications', 'education', 'originals', 'skills', 'extracurricular', 'about'],
   },
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'GitHub repos, live apps & stack first',
+    blurb: 'Projects, GitHub & stack first',
     color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+    order: ['originals', 'skills', 'experience', 'certifications', 'education', 'extracurricular', 'about', 'story'],
   },
   {
     id: 'qalead',
     name: 'QA Lead',
     blurb: 'CEYPETCO QA, QA Suite & skills first',
     color: '#ffb547',
-    order: ['originals', 'moments', 'skills', 'picks', 'journey', 'about', 'story'],
+    order: ['experience', 'originals', 'certifications', 'skills', 'education', 'extracurricular', 'about', 'story'],
   },
 ];
 
+const crimson: Palette = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
+const amber: Palette = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
+const ocean: Palette = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
+const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
+const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; image: string; palette: Palette }> = {
   about: { nav: 'About', card: 'About Me', meta: 'The Pilot • CEYPETCO Intern & SLIATE', image: '/assets/portrait-720.webp', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, image: '/projects/ceypetco-web.webp', palette: amber },
-  originals: { nav: 'Projects', card: 'Projects & GitHub', meta: `CEYPETCO • 3 GitHub Repos • Portfolio`, image: '/projects/vadu-maduwa.webp', palette: crimson },
-  picks: { nav: 'Top 10', card: 'Top Picks', meta: 'Top 10 Highlights', image: '/projects/mindspace.webp', palette: crimson },
-  skills: { nav: 'Skills', card: 'Skill Universe', meta: `${skillCategories.length} Categories • Verified`, image: '/projects/qa-management-suite.webp', palette: ocean },
-  moments: { nav: 'Certs', card: 'Credentials', meta: `${certifications.length} Certificates & Highlights`, image: '/certs/apisec-api-security.jpg', palette: amber },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'CV & Experience • View & download', image: '/projects/portfolio-series.webp', palette: violet },
+  experience: { nav: 'Experience', card: 'Experience', meta: 'CEYPETCO QA & Dev Intern • Colombo', image: '/projects/ceypetco-web.webp', palette: crimson },
+  originals: { nav: 'Projects', card: 'Projects & GitHub', meta: 'CEYPETCO • 3 GitHub Repos • Portfolio', image: '/projects/vadu-maduwa.webp', palette: amber },
+  education: { nav: 'Education', card: 'Education & Qualifications', meta: 'SLIATE • Badulla Vishaka • Britishway', image: '/projects/mindspace.webp', palette: violet },
+  certifications: { nav: 'Certifications', card: 'Certifications', meta: `${certifications.length} Verified Credentials`, image: '/certs/apisec-api-security.jpg', palette: ocean },
+  skills: { nav: 'Skills', card: 'Skill Universe', meta: `${skillCategories.length} Categories • Verified`, image: '/projects/qa-management-suite.webp', palette: jade },
+  extracurricular: { nav: 'Activities', card: 'Extracurricular Activities', meta: 'Open Source & Upskilling', image: '/certs/cisco-python-essentials-1.jpg', palette: amber },
+  story: { nav: 'Resume', card: 'The Full Story', meta: 'CV & Experience • View & download', image: '/projects/portfolio-series.webp', palette: crimson },
 };
