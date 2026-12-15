@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Mail } from 'lucide-react';
-import { siFacebook, siGithub, siInstagram, siTiktok } from 'simple-icons';
+import { siGithub, siInstagram } from 'simple-icons';
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -41,9 +41,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     },
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link', icon: <LinkedInMark />, color: '#0A66C2' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link', icon: <SimpleLogo path={siGithub.path} />, color: '#f4f1ec' },
-    { label: 'Facebook', href: profile.links.facebook, cursor: 'link', icon: <SimpleLogo path={siFacebook.path} />, color: '#0866FF' },
     { label: 'Instagram', href: profile.links.instagram, cursor: 'link', icon: <SimpleLogo path={siInstagram.path} />, color: '#FF0069' },
-    { label: 'TikTok', href: profile.links.tiktok, cursor: 'link', icon: <SimpleLogo path={siTiktok.path} />, color: '#f4f1ec' },
     { label: 'Email', href: `mailto:${profile.email}`, cursor: 'link', icon: <Mail size={16} />, color: '#ff3d5a' },
   ];
 

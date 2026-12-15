@@ -24,9 +24,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/dishmidaharagajanayaka/',
     github: 'https://github.com/DishmiDahara',
-    facebook: 'https://www.facebook.com/profile.php?id=61578959071878',
     instagram: 'https://www.instagram.com/_.pi.gg.yy._/',
-    tiktok: 'https://www.tiktok.com/@_.pi.gg.yy._',
   },
   resumePdf: '/cv.pdf',
   resumeFilename: 'Dishmi_Dahara_CV.pdf',
