@@ -59,7 +59,7 @@ export const education: EducationItem[] = [
     school: 'Sri Lanka Institute of Advanced Technological Education (SLIATE)',
     shortSchool: 'SLIATE',
     place: 'Sri Lanka',
-    degree: 'Information Technology (HNDIT)',
+    degree: 'Higher National Diploma in Information Technology (HNDIT)',
     period: '2026 – Present',
     score: 'IT Undergraduate',
     highlights: [
@@ -76,7 +76,7 @@ export const education: EducationItem[] = [
     place: 'Badulla, Sri Lanka',
     degree: 'G.C.E. Ordinary Level (O/L) & G.C.E. Advanced Level (A/L)',
     period: 'Technology Stream',
-    score: 'Secondary Education',
+    score: 'Completed',
     highlights: [
       'G.C.E. Advanced Level (A/L) — Technology Stream',
       'G.C.E. Ordinary Level (O/L)',
@@ -90,7 +90,7 @@ export const education: EducationItem[] = [
     place: 'Sri Lanka',
     degree: 'English',
     period: 'Mar 2023 – May 2023',
-    score: 'Certificate Course',
+    score: 'Completed',
     highlights: [
       'English language and professional communication',
     ],
