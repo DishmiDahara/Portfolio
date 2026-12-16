@@ -1,6 +1,6 @@
-import { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { profile, type ProfileId } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { certifications, profile, projects, type ProfileId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -10,6 +10,43 @@ const item = {
   hidden: { opacity: 0, y: 28, filter: 'blur(10px)' },
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
+
+function AnimatedCount({ target, delay = 0.5 }: { target: number; delay?: number }) {
+  const reduced = useReducedMotion();
+  const [display, setDisplay] = useState(reduced ? target : 0);
+  const [done, setDone] = useState(Boolean(reduced));
+
+  useEffect(() => {
+    if (reduced) {
+      setDisplay(target);
+      setDone(true);
+      return;
+    }
+    setDisplay(0);
+    setDone(false);
+    const controls = animate(0, target, {
+      duration: 1.5,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+      onComplete: () => {
+        setDisplay(target);
+        setDone(true);
+      },
+    });
+    return () => controls.stop();
+  }, [target, delay, reduced]);
+
+  return (
+    <motion.span
+      animate={done ? { scale: [1.18, 1] } : { scale: 1 }}
+      transition={{ duration: 0.32, ease: EASE }}
+      className="inline-block min-w-[1ch] font-bold tabular-nums text-bone"
+    >
+      {display}
+    </motion.span>
+  );
+}
 
 export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
   const ref = useRef<HTMLElement>(null);
@@ -107,7 +144,27 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {profile.seriesTag}
         </motion.p>
 
-        <motion.p variants={item} className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+          <button
+            type="button"
+            onClick={() => scrollTo('#originals')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 transition hover:border-crimson-2/50 hover:text-bone"
+          >
+            <AnimatedCount target={projects.length} />
+            <span>Projects</span>
+          </button>
+          <span className="h-1 w-1 rounded-full bg-crimson-2/70" aria-hidden />
+          <button
+            type="button"
+            onClick={() => scrollTo('#certifications')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 transition hover:border-crimson-2/50 hover:text-bone"
+          >
+            <AnimatedCount target={certifications.length} />
+            <span>Certificates</span>
+          </button>
+        </motion.div>
+
+        <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
           {profile.tagline.join(' • ')}
         </motion.p>
 
