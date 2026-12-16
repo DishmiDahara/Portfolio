@@ -118,7 +118,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
             alt={profile.portrait.alt}
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_74%,transparent_98%)]"
           />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_40%,rgba(255,61,90,0.14),transparent_72%)] mix-blend-screen" />
 
           {floating.map((f, i) => (
             <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} />
