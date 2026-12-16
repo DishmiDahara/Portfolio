@@ -49,21 +49,21 @@ export default function About() {
           <RevealText
             as="h2"
             text="About Me"
-            className="font-display text-[clamp(2rem,4.2vw,3.3rem)] leading-[0.9] tracking-wide text-bone"
+            className="font-display text-[clamp(2.35rem,4.8vw,4rem)] leading-[0.9] tracking-wide text-bone"
           />
         </div>
       </div>
 
-      <div className="gutter grid items-center gap-6 lg:grid-cols-[minmax(0,3.8fr)_minmax(0,7.2fr)] lg:gap-10">
+      <div className="gutter grid items-center gap-8 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,6.5fr)] lg:gap-12">
         <motion.div
-          className="mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:mx-0 lg:max-w-[380px]"
+          className="mx-auto w-full max-w-[400px] sm:max-w-[430px] lg:mx-0 lg:max-w-[460px]"
           initial={{ opacity: 0, scale: 0.88, filter: 'blur(12px)' }}
           whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1.2, ease: EASE }}
         >
           <Tilt max={5} className="rounded-2xl">
-            <div className="relative aspect-[4/5] max-h-[62svh] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
+            <div className="relative aspect-[4/5] max-h-[72svh] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
               <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#5a0b1b,#14060a_60%,#07070a)]" />
               <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
               <img
@@ -85,7 +85,7 @@ export default function About() {
 
         <div>
           <motion.p
-            className="font-serif text-[clamp(1.15rem,1.75vw,1.5rem)] italic leading-[1.28] text-bone"
+            className="font-serif text-[clamp(1.3rem,2.1vw,1.8rem)] italic leading-[1.24] text-bone"
             initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
@@ -93,11 +93,11 @@ export default function About() {
           >
             “{profile.intro}”
           </motion.p>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-mist">{profile.aboutLong}</p>
-          <p className="mt-1.5 text-[11px] font-semibold tracking-wider text-smoke">{profile.fullName}</p>
+          <p className="mt-3 text-sm leading-relaxed text-mist">{profile.aboutLong}</p>
+          <p className="mt-1.5 text-xs font-semibold tracking-wider text-smoke">{profile.fullName}</p>
 
           <motion.dl
-            className="mt-4 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
+            className="mt-5 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
@@ -106,21 +106,21 @@ export default function About() {
             {facts.map((f) => (
               <motion.div
                 key={f.k}
-                className="bg-ink-2 p-3.5 sm:p-4"
+                className="bg-ink-2 p-4"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <dt className="text-[9px] font-bold uppercase tracking-[0.26em] text-smoke">{f.k}</dt>
-                    <dd className="mt-1 text-sm font-semibold leading-snug text-bone">{f.v}</dd>
-                    <dd className="mt-0.5 text-[11px] text-mist">{f.s}</dd>
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-smoke">{f.k}</dt>
+                    <dd className="mt-1.5 text-[15px] font-semibold leading-snug text-bone">{f.v}</dd>
+                    <dd className="mt-0.5 text-xs text-mist">{f.s}</dd>
                   </div>
                   {f.logo && (
                     <img
                       src={f.logo}
                       alt={f.logoAlt ?? f.k}
                       loading="lazy"
-                      className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+                      className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
                     />
                   )}
                 </div>
@@ -128,11 +128,11 @@ export default function About() {
             ))}
           </motion.dl>
 
-          <div className="mt-4">
-            <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.26em] text-smoke">Currently Strengthening</p>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="mt-5">
+            <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.26em] text-smoke">Currently Strengthening</p>
+            <div className="flex flex-wrap gap-2">
               {profile.interests.map((i) => (
-                <span key={i} className="glass rounded-full px-2.5 py-1 text-[11px] font-medium text-bone">
+                <span key={i} className="glass rounded-full px-3 py-1.5 text-xs font-medium text-bone">
                   {i}
                 </span>
               ))}
