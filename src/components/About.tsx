@@ -50,11 +50,10 @@ export default function About() {
               <img
                 src="/assets/about-portrait.jpg"
                 alt={profile.portrait.alt}
-                loading="lazy"
-                className="h-full w-full object-cover object-top"
+                className="absolute inset-0 z-10 h-full w-full object-cover object-top"
               />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+              <div className="absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 z-30 flex items-end justify-between">
                 <div>
                   <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
                   <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
