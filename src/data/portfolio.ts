@@ -15,6 +15,8 @@ export const profile = {
   originalSublabel: 'A COLLECTION OF MY WORK',
   role: 'Quality Assurance & Software Development Intern at CEYPETCO',
   tagline: ['QA & Software Dev Intern @ CEYPETCO', 'SLIATE IT Undergraduate', 'MERN • Java Spring Boot • AI'],
+  heroBio:
+    'Passionate about Software Quality Assurance and Full-Stack Web Development, building reliable, user-focused web applications with Java, MERN, SQL, and AI-driven solutions.',
   intro:
     'IT Undergraduate at SLIATE and Quality Assurance & Software Development Intern at CEYPETCO, passionate about Software Quality Assurance, Full-Stack Web Development (MERN stack, Java Spring Boot & SQL), and AI-driven solutions.',
   aboutLong:

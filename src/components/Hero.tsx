@@ -11,7 +11,7 @@ const item = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
 
-function AnimatedCount({ target, delay = 0.5 }: { target: number; delay?: number }) {
+function AnimatedCount({ target, delay = 0.35 }: { target: number; delay?: number }) {
   const reduced = useReducedMotion();
   const [display, setDisplay] = useState(reduced ? target : 0);
   const [done, setDone] = useState(Boolean(reduced));
@@ -25,7 +25,7 @@ function AnimatedCount({ target, delay = 0.5 }: { target: number; delay?: number
     setDisplay(0);
     setDone(false);
     const controls = animate(0, target, {
-      duration: 1.5,
+      duration: 1.0,
       delay,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => setDisplay(Math.round(latest)),
@@ -40,7 +40,7 @@ function AnimatedCount({ target, delay = 0.5 }: { target: number; delay?: number
   return (
     <motion.span
       animate={done ? { scale: [1.18, 1] } : { scale: 1 }}
-      transition={{ duration: 0.32, ease: EASE }}
+      transition={{ duration: 0.24, ease: EASE }}
       className="inline-block min-w-[1ch] font-bold tabular-nums text-bone"
     >
       {display}
@@ -168,7 +168,11 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {profile.tagline.join(' • ')}
         </motion.p>
 
-        <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+        <motion.p variants={item} className="mt-4 max-w-xl text-sm leading-relaxed text-mist sm:text-[15px]">
+          {profile.heroBio}
+        </motion.p>
+
+        <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3">
           <Magnetic>
             <button
               type="button"
