@@ -9,7 +9,6 @@ import { EASE } from './fx';
 export default function Navbar({ order, profileId, onSwitch }: { order: SectionId[]; profileId: ProfileId; onSwitch: (id: ProfileId) => void }) {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const [active, setActive] = useState<string>('top');
@@ -17,9 +16,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
   const menuRef = useRef<HTMLDivElement>(null);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setSolid(y > 40);
-    setHidden(y > 400 && y > prev && !menu && !mobileNav);
   });
 
   useEffect(() => {
@@ -54,30 +51,25 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
   const current = viewerProfiles.find((p) => p.id === profileId)!;
 
   return (
-    <motion.header
-      className="fixed inset-x-0 top-0 z-[60]"
-      animate={{ y: hidden ? '-100%' : '0%' }}
-      transition={{ duration: 0.45, ease: EASE }}
-    >
+    <header className="fixed inset-x-0 top-0 z-[60]">
       <div
-        className={`gutter flex h-16 items-center justify-between gap-6 transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
+        className={`gutter flex h-16 items-center justify-between gap-4 transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
           solid || mobileNav ? 'bg-ink/80 backdrop-blur-xl' : 'bg-gradient-to-b from-black/80 to-transparent'
         }`}
       >
-        <div className="flex items-center gap-6 lg:gap-8">
-          <button type="button" onClick={() => go('top')} className="text-[22px]" aria-label="Back to top">
-            <SeriesMark />
-          </button>
-          <nav className="hidden items-center gap-3.5 lg:flex xl:gap-5" aria-label="Sections">
-            <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
-            {order.map((id) => (
-              <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
-            ))}
-            <NavLink label="Contact" active={active === 'contact'} onClick={() => go('contact')} />
-          </nav>
-        </div>
+        <button type="button" onClick={() => go('top')} className="shrink-0 text-[22px]" aria-label="Back to top">
+          <SeriesMark />
+        </button>
 
-        <div className="flex items-center gap-3">
+        <nav className="hidden flex-1 items-center justify-center gap-3.5 lg:flex xl:gap-5" aria-label="Sections">
+          <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
+          {order.map((id) => (
+            <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
+          ))}
+          <NavLink label="Contact" active={active === 'contact'} onClick={() => go('contact')} />
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={() => go('contact')}
@@ -171,7 +163,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
 
