@@ -122,7 +122,11 @@ function Series() {
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setPdfModal('cv')} profileId={profileId} />
             <ContinueWatching order={order} />
             {order.map((id) => (
-              <Scene key={id} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
+              <Scene
+                key={id}
+                id={id}
+                className={id === 'originals' ? '!py-0 sm:!py-0' : id === 'about' ? '!py-8 sm:!py-10' : ''}
+              >
                 {sections[id]}
               </Scene>
             ))}
