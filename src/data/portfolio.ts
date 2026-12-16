@@ -92,7 +92,7 @@ export const education: EducationItem[] = [
     highlights: [
       'English language and professional communication',
     ],
-    logo: '/assets/britishway-logo.jpg',
+    logo: '/assets/britishway-logo.png',
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
   },
 ];

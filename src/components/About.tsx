@@ -9,7 +9,6 @@ export default function About() {
     s: string;
     logo?: string;
     logoAlt?: string;
-    logoRounded?: string;
   }> = [
     {
       k: 'Current Role',
@@ -17,7 +16,6 @@ export default function About() {
       s: `CEYPETCO · ${experience[0].period}`,
       logo: '/assets/ceypetco-logo.png',
       logoAlt: 'CEYPETCO logo',
-      logoRounded: 'rounded-full',
     },
     {
       k: 'Education',
@@ -25,7 +23,6 @@ export default function About() {
       s: education[0].period,
       logo: '/assets/sliate-logo.jpg',
       logoAlt: 'SLIATE logo',
-      logoRounded: 'rounded-md',
     },
     {
       k: 'Professional Focus',
@@ -105,7 +102,7 @@ export default function About() {
                       src={f.logo}
                       alt={f.logoAlt ?? f.k}
                       loading="lazy"
-                      className={`h-14 w-14 shrink-0 bg-white object-contain p-1 shadow-md ring-1 ring-white/20 sm:h-16 sm:w-16 ${f.logoRounded ?? 'rounded-md'}`}
+                      className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
                     />
                   )}
                 </div>

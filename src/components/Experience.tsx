@@ -27,7 +27,7 @@ export default function Experience() {
                           src={item.logo ?? item.image}
                           alt={`${item.company} logo`}
                           loading="lazy"
-                          className="h-16 w-16 shrink-0 rounded-xl bg-white object-contain p-1.5 shadow-md ring-1 ring-white/20"
+                          className="h-16 w-16 shrink-0 object-contain"
                         />
                       )}
                       <div>
