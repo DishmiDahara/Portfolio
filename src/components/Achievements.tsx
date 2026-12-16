@@ -31,21 +31,20 @@ export default function Achievements() {
             viewport={{ once: true, margin: '-5% 0px' }}
             transition={{ duration: 0.55, delay: Math.min(i, 6) * 0.05, ease: EASE }}
           >
-            <Tilt max={5} className="h-full rounded-xl">
+            <Tilt max={4} glare={false} className="h-full rounded-xl">
               <button
                 type="button"
                 data-cursor="view"
                 onClick={() => setSelectedCert(c)}
-                className="group relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-ink-2 text-left ring-1 ring-white/10 transition hover:ring-crimson-2/60"
+                className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-ink-2 text-left ring-1 ring-white/10 transition hover:ring-crimson-2/60"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-black/50 p-2">
                   <img
                     src={c.image}
                     alt={`${c.name} certificate`}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-2 via-transparent to-transparent" />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
