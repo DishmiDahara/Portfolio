@@ -31,6 +31,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -60,8 +61,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     setErrorMsg(null);
 
     try {
-      const mailSubject = subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`;
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -70,26 +70,18 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          _replyto: email.trim(),
-          _subject: mailSubject,
-          subject: mailSubject,
+          subject: subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`,
           message: message.trim(),
-          _captcha: 'false',
-          _template: 'table',
+          website,
         }),
       });
 
-      const data = (await res.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
-      const ok = res.ok && (data?.success === true || data?.success === 'true');
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
 
-      if (ok) {
+      if (res.ok && data?.ok) {
         setSubmitted(true);
-      } else if (data?.message?.toLowerCase().includes('activation')) {
-        setErrorMsg(
-          `One-time verification needed: Check ${profile.email} (Inbox or Spam) and click the "Activate Form" link from FormSubmit, then click Send Message again.`,
-        );
       } else {
-        setErrorMsg(data?.message || 'Unable to send right now. Please try again or use your email app below.');
+        setErrorMsg(data?.error || 'Unable to send right now. Please try again or use your email app below.');
       }
     } catch {
       setErrorMsg('Network error while sending. Please check your connection or use your email app below.');
@@ -103,6 +95,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     setEmail('');
     setSubject('');
     setMessage('');
+    setWebsite('');
     setSubmitted(false);
     setErrorMsg(null);
   };
@@ -167,6 +160,18 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="block text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">
