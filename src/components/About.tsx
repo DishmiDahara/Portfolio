@@ -51,12 +51,10 @@ export default function About() {
               <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#5a0b1b,#14060a_60%,#07070a)]" />
               <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
               <img
-                src="/assets/portrait-720.webp"
-                srcSet={profile.portrait.srcSet}
-                sizes="(max-width: 1024px) 90vw, 40vw"
+                src="/assets/about-portrait.jpg"
                 alt={profile.portrait.alt}
                 loading="lazy"
-                className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
+                className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
