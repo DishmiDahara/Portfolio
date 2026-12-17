@@ -1,21 +1,26 @@
 import { motion } from 'framer-motion';
 import type { Project } from '../data/portfolio';
-import { EASE, Tilt } from './fx';
+import { Tilt } from './fx';
 import { ProjectArt } from './Poster';
 
-export default function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+export default function ProjectCard({
+  project,
+  onOpen,
+  duplicate = false,
+}: {
+  project: Project;
+  onOpen: () => void;
+  duplicate?: boolean;
+}) {
   return (
-    <motion.article
-      className="w-[84vw] shrink-0 snap-start sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]"
-      initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '0px -10% 0px 0px' }}
-      transition={{ duration: 0.9, delay: index * 0.08, ease: EASE }}
+    <article
+      aria-hidden={duplicate || undefined}
+      className="w-[84vw] shrink-0 sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]"
     >
       <Tilt max={5} className="group rounded-2xl">
         <div
           role="button"
-          tabIndex={0}
+          tabIndex={duplicate ? -1 : 0}
           data-cursor="view"
           onClick={onOpen}
           onKeyDown={(e) => {
@@ -25,10 +30,13 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
             }
           }}
           aria-label={`Open ${project.title}`}
-          className="focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
+          className="projects-carousel-card focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
         >
-          <motion.div layoutId={`art-${project.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
-            <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-cine)] group-hover:scale-[1.07]">
+          <motion.div
+            layoutId={duplicate ? undefined : `art-${project.id}`}
+            className="absolute inset-0 overflow-hidden rounded-2xl"
+          >
+            <div className="projects-carousel-card-art absolute inset-0">
               <ProjectArt project={project} />
             </div>
           </motion.div>
@@ -41,7 +49,10 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
 
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 [transform:translateZ(40px)]">
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">{project.genre}</p>
-            <motion.h3 layoutId={`title-${project.id}`} className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.88] tracking-wide text-bone">
+            <motion.h3
+              layoutId={duplicate ? undefined : `title-${project.id}`}
+              className="font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.88] tracking-wide text-bone"
+            >
               {project.title}
             </motion.h3>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75 sm:text-[15px]">{project.logline}</p>
@@ -59,6 +70,7 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
+                  tabIndex={duplicate ? -1 : undefined}
                   data-cursor="link"
                   onClick={(e) => e.stopPropagation()}
                   className="flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-4 text-sm font-semibold text-bone backdrop-blur transition hover:border-bone"
@@ -71,6 +83,7 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
+                  tabIndex={duplicate ? -1 : undefined}
                   data-cursor="link"
                   onClick={(e) => e.stopPropagation()}
                   className="flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-4 text-sm font-semibold text-bone backdrop-blur transition hover:border-bone"
@@ -82,6 +95,6 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
           </div>
         </div>
       </Tilt>
-    </motion.article>
+    </article>
   );
 }

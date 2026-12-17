@@ -141,10 +141,78 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .grain,
   .light-streak,
-  .shimmer-text {
+  .shimmer-text,
+  .projects-carousel-track {
     animation: none !important;
+  }
+  .projects-carousel-card,
+  .projects-carousel-card-art {
+    transition: none !important;
+  }
+  .projects-carousel-card:hover,
+  .projects-carousel-card:hover .projects-carousel-card-art {
+    transform: none !important;
   }
   .light-streak {
     display: none;
   }
+}
+
+/* Projects & QA infinite horizontal carousel */
+@keyframes infiniteHorizontalScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.projects-carousel-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+.projects-carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-carousel-track {
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+  width: max-content;
+  will-change: transform;
+  animation: infiniteHorizontalScroll 65s linear infinite;
+}
+
+.projects-carousel-container:hover .projects-carousel-track,
+.projects-carousel-container:focus-within .projects-carousel-track {
+  animation-play-state: paused;
+}
+
+.projects-carousel-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+}
+
+.projects-carousel-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 32px 64px -18px rgba(0, 0, 0, 0.85);
+}
+
+.projects-carousel-card-art {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projects-carousel-card:hover .projects-carousel-card-art {
+  transform: scale(1.05);
 }
