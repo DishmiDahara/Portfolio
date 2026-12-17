@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Building2, Calendar, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
 import { extracurricularActivities } from '../data/portfolio';
+import { useScrollLock } from '../hooks/smoothScroll';
 import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function Extracurricular() {
   const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; alt: string; title: string } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useScrollLock(Boolean(selectedPhoto));
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -152,49 +156,53 @@ export default function Extracurricular() {
         })}
       </div>
 
-      <AnimatePresence>
-        {selectedPhoto && (
-          <motion.div
-            data-lenis-prevent
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhoto(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedPhoto.alt}
-          >
-            <motion.div
-              className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-ink-2 p-5 ring-1 ring-white/15 sm:p-7"
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-4 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Extracurricular Activity</p>
-                  <h4 className="mt-1 font-display text-2xl tracking-wide text-bone sm:text-3xl">{selectedPhoto.title}</h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedPhoto(null)}
-                  data-cursor="close"
-                  aria-label="Close photo"
-                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedPhoto && (
+              <motion.div
+                data-lenis-prevent
+                className="fixed inset-0 z-[220] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedPhoto(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedPhoto.alt}
+              >
+                <motion.div
+                  className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-ink-2 p-5 ring-1 ring-white/15 sm:p-7"
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  ✕
-                </button>
-              </div>
-              <div className="overflow-hidden rounded-xl bg-black/40 ring-1 ring-white/10">
-                <img src={selectedPhoto.src} alt={selectedPhoto.alt} className="max-h-[75vh] w-full object-contain" />
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div className="mb-4 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">Extracurricular Activity</p>
+                      <h4 className="mt-1 font-display text-2xl tracking-wide text-bone sm:text-3xl">{selectedPhoto.title}</h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPhoto(null)}
+                      data-cursor="close"
+                      aria-label="Close photo"
+                      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div className="overflow-hidden rounded-xl bg-black/40 ring-1 ring-white/10">
+                    <img src={selectedPhoto.src} alt={selectedPhoto.alt} className="max-h-[75vh] w-full object-contain" />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </>
   );
 }
