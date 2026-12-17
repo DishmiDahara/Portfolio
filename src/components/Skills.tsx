@@ -135,9 +135,6 @@ export default function Skills() {
               {i === cat && <motion.span layoutId="skill-tab" className="absolute inset-0 rounded-lg bg-white/[0.07] ring-1 ring-white/10" transition={{ duration: 0.45, ease: EASE }} />}
               {i === cat && <motion.span layoutId="skill-bar" className="absolute bottom-2 left-0 top-2 hidden w-[3px] rounded lg:block" style={{ background: hue }} />}
               <span className="relative block font-display text-2xl tracking-wide lg:text-3xl">{c.title}</span>
-              <span className="relative hidden text-xs text-smoke lg:block">
-                {c.skills.length} skills · {c.subtitle}
-              </span>
             </button>
           ))}
         </div>
