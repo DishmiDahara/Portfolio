@@ -42,12 +42,12 @@ export default function Achievements() {
               onClick={() => setSelectedCert(c)}
               className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-ink-2 text-left ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-crimson-2/60"
             >
-              <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-black/50 p-3">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-black/50 p-2">
                 <img
                   src={c.image}
                   alt={`${c.name} certificate`}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between p-5">
