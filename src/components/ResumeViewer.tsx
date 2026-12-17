@@ -1,71 +1,23 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
-import { EASE, Magnetic, SectionHeading } from './fx';
+import { EASE, SectionHeading } from './fx';
 
-export default function ResumeSection({ onView, onViewTestCases }: { onView: () => void; onViewTestCases: () => void }) {
+export default function ResumeSection() {
   return (
     <>
       <SectionHeading kicker="The Screenplay" title="The Full Story" />
-      <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
-        <motion.div
-          initial={{ opacity: 0, y: 60, rotateX: 10 }}
-          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.1, ease: EASE }}
-          style={{ transformPerspective: 1600 }}
-        >
-          <CollapsibleSheet />
-        </motion.div>
-
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
-          <p className="mt-3 text-sm leading-relaxed text-mist">
-            CEYPETCO QA &amp; Dev internship, SLIATE IT studies, projects, and {certifications.length} verified certificates. View or download the CV.
-          </p>
-          <div className="mt-6 flex flex-col gap-3">
-            <Magnetic className="w-full">
-              <button
-                type="button"
-                data-cursor="view"
-                onClick={onView}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-              >
-                ▶ View CV
-              </button>
-            </Magnetic>
-            <Magnetic className="w-full">
-              <a
-                href={profile.resumePdf}
-                download={profile.resumeFilename}
-                data-cursor="link"
-                className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
-              >
-                ⤓ Download CV
-              </a>
-            </Magnetic>
-          </div>
-          <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
-            {[
-              { v: 'CEYPETCO', k: 'Intern' },
-              { v: String(projects.length), k: 'Projects' },
-              { v: String(certifications.length), k: 'Certs' },
-            ].map((s) => (
-              <div key={s.k} className="bg-ink-2 px-2 py-4">
-                <dd className="font-display text-2xl leading-none text-bone sm:text-3xl">{s.v}</dd>
-                <dt className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{s.k}</dt>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-5 text-center lg:text-left">
-            <button
-              type="button"
-              onClick={onViewTestCases}
-              className="text-xs text-smoke underline decoration-white/15 underline-offset-4 transition hover:text-mist hover:decoration-white/40"
-            >
-              Sample QA Test Cases (PDF) ↗
-            </button>
-          </div>
+      <div className="gutter">
+        <div className="mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 60, rotateX: 10 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            transition={{ duration: 1.1, ease: EASE }}
+            style={{ transformPerspective: 1600 }}
+          >
+            <CollapsibleSheet />
+          </motion.div>
         </div>
       </div>
     </>

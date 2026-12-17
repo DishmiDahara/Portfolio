@@ -102,7 +102,7 @@ function Series() {
     certifications: <Achievements />,
     skills: <Skills />,
     extracurricular: <Extracurricular />,
-    story: <ResumeSection onView={() => setPdfModal('cv')} onViewTestCases={() => setPdfModal('test-cases')} />,
+    story: <ResumeSection />,
   };
 
   return (
