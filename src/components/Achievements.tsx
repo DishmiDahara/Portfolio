@@ -89,7 +89,7 @@ export default function Achievements() {
                 aria-label={selectedCert.name}
               >
                 <motion.div
-                  className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-ink-2 p-5 ring-1 ring-white/15 sm:p-7"
+                  className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-ink-2 p-5 ring-1 ring-white/15 sm:p-7"
                   initial={{ opacity: 0, scale: 0.94, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -122,24 +122,12 @@ export default function Achievements() {
                       className="max-h-[65vh] w-auto max-w-full rounded object-contain"
                     />
                   </div>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {selectedCert.skills.map((s) => (
-                        <span key={s} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-mist">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    {selectedCert.link && (
-                      <a
-                        href={selectedCert.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink transition hover:bg-white"
-                      >
-                        Verify on Credly ↗
-                      </a>
-                    )}
+                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                    {selectedCert.skills.map((s) => (
+                      <span key={s} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-mist">
+                        {s}
+                      </span>
+                    ))}
                   </div>
                 </motion.div>
               </motion.div>
