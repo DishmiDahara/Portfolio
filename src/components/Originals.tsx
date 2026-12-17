@@ -36,7 +36,7 @@ export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) 
       </div>
 
       <div className="gutter relative mt-8 flex items-center gap-4 lg:mt-10">
-        <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">PROJECTS &amp; QA</span>
+        <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">PROJECTS</span>
         <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
           <div className="h-full w-24 rounded bg-crimson" />
         </div>
@@ -51,7 +51,7 @@ function Intro({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) {
       <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
         <span className="h-px w-8 bg-crimson-2" /> {projects.length} Featured Works
       </p>
-      <RevealText as="h2" text="PROJECTS & QA" className="font-display text-[clamp(3.2rem,8.2vw,7.2rem)] leading-[0.85] text-bone" />
+      <RevealText as="h2" text="PROJECTS" className="font-display text-[clamp(3.2rem,8.2vw,7.2rem)] leading-[0.85] text-bone" />
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
         Corporate QA on CEYPETCO’s official website, your 3 public GitHub repositories (Vadu Maduwa, MindSpace, QA Management Suite), and this portfolio build.
       </p>
