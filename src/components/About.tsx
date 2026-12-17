@@ -84,7 +84,7 @@ export default function About() {
           <p className="mt-1.5 text-xs font-semibold tracking-wider text-smoke">{profile.fullName}</p>
 
           <motion.dl
-            className="mt-5 grid gap-px overflow-hidden rounded-xl bg-white/10"
+            className="mt-5"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
@@ -93,21 +93,29 @@ export default function About() {
             {facts.map((f) => (
               <motion.div
                 key={f.k}
-                className="bg-ink-2 p-4"
+                className="group relative overflow-hidden rounded-xl border border-crimson-2/40 bg-[linear-gradient(120deg,rgba(229,19,43,0.16),rgba(14,14,19,0.96)_58%)] p-4 shadow-[0_14px_38px_-14px_rgba(229,19,43,0.42)] transition duration-300 hover:-translate-y-0.5 hover:border-crimson-2/70 hover:shadow-[0_18px_46px_-12px_rgba(229,19,43,0.55)]"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
               >
-                <div className="flex items-center justify-between gap-3">
+                <span aria-hidden className="absolute inset-y-2.5 left-0 w-[3px] rounded-r bg-crimson-2 shadow-[0_0_12px_rgba(255,61,90,0.8)]" />
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-crimson-2/80 via-crimson-2/25 to-transparent" />
+                <div className="flex items-center justify-between gap-4 pl-2">
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-[0.26em] text-smoke">{f.k}</dt>
-                    <dd className="mt-1.5 text-[15px] font-semibold leading-snug text-bone">{f.v}</dd>
-                    <dd className="mt-0.5 text-xs text-mist">{f.s}</dd>
+                    <dt className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.26em] text-crimson-2">
+                      <span className="relative flex h-2 w-2" aria-hidden>
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-2 opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-crimson-2" />
+                      </span>
+                      {f.k}
+                    </dt>
+                    <dd className="mt-1.5 text-base font-bold leading-snug text-white">{f.v}</dd>
+                    <dd className="mt-0.5 text-xs font-medium text-bone/80">{f.s}</dd>
                   </div>
                   {f.logo && (
                     <img
                       src={f.logo}
                       alt={f.logoAlt ?? f.k}
                       loading="lazy"
-                      className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
+                      className="h-12 w-12 shrink-0 rounded-full object-contain ring-1 ring-crimson-2/30 shadow-[0_0_24px_rgba(229,19,43,0.28)] transition duration-300 group-hover:scale-105 sm:h-14 sm:w-14"
                     />
                   )}
                 </div>
