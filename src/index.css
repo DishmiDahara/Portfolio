@@ -142,15 +142,18 @@ a:focus-visible {
   .grain,
   .light-streak,
   .shimmer-text,
-  .projects-carousel-track {
+  .projects-carousel-track,
+  .skills-marquee-track {
     animation: none !important;
   }
   .projects-carousel-card,
-  .projects-carousel-card-art {
+  .projects-carousel-card-art,
+  .skills-marquee-tile {
     transition: none !important;
   }
   .projects-carousel-card:hover,
-  .projects-carousel-card:hover .projects-carousel-card-art {
+  .projects-carousel-card:hover .projects-carousel-card-art,
+  .skills-marquee-tile:hover {
     transform: none !important;
   }
   .light-streak {
@@ -215,4 +218,46 @@ a:focus-visible {
 
 .projects-carousel-card:hover .projects-carousel-card-art {
   transform: scale(1.05);
+}
+
+/* My Skill Universe compact all-technologies marquee (1.5x speed) */
+.skills-marquee-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.skills-marquee-container::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-marquee-track {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+  width: max-content;
+  will-change: transform;
+  animation: infiniteHorizontalScroll 43s linear infinite;
+}
+
+.skills-marquee-container:hover .skills-marquee-track,
+.skills-marquee-container:focus-within .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+.skills-marquee-tile {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.skills-marquee-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.75);
 }
