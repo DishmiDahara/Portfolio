@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { education, experience, profile } from '../data/portfolio';
+import { experience, profile } from '../data/portfolio';
 import { EASE, RevealText, Tilt } from './fx';
 
 export default function About() {
@@ -17,19 +17,6 @@ export default function About() {
       logo: '/assets/ceypetco-logo.png',
       logoAlt: 'CEYPETCO logo',
     },
-    {
-      k: 'Education',
-      v: `${education[0].shortSchool} · IT`,
-      s: education[0].period,
-      logo: '/assets/sliate-logo.jpg',
-      logoAlt: 'SLIATE logo',
-    },
-    {
-      k: 'Professional Focus',
-      v: 'Quality Assurance & Software Development',
-      s: 'Building reliable and user-friendly web applications.',
-    },
-    { k: 'Based in', v: profile.location, s: 'On-site Colombo' },
   ];
 
   return (
@@ -97,7 +84,7 @@ export default function About() {
           <p className="mt-1.5 text-xs font-semibold tracking-wider text-smoke">{profile.fullName}</p>
 
           <motion.dl
-            className="mt-5 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
+            className="mt-5 grid gap-px overflow-hidden rounded-xl bg-white/10"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
