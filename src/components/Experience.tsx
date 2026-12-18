@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Calendar, ExternalLink, MapPin } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
 import { experience } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
@@ -56,31 +56,6 @@ export default function Experience() {
                         {item.place}
                       </span>
                     </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-mist"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-
-                    {item.link && (
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-bone transition hover:bg-crimson hover:text-white"
-                      >
-                        Visit Official Website
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
                   </div>
                 </article>
               </Tilt>
