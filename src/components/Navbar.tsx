@@ -38,10 +38,12 @@ export default function Navbar({ order, profileId }: { order: SectionId[]; profi
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60]">
+    <header className="fixed inset-x-0 top-0 z-[80]">
       <div
-        className={`gutter flex h-16 items-center justify-between gap-4 transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
-          solid || mobileNav ? 'bg-ink/80 backdrop-blur-xl' : 'bg-gradient-to-b from-black/80 to-transparent'
+        className={`gutter flex h-16 items-center justify-between gap-4 transition-[background,border-color,backdrop-filter] duration-300 md:h-[72px] ${
+          solid || mobileNav
+            ? 'border-b border-white/10 bg-ink/85 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl'
+            : 'border-b border-transparent bg-gradient-to-b from-black/80 to-transparent'
         }`}
       >
         <button type="button" onClick={() => go('top')} className="shrink-0 text-[22px]" aria-label="Back to top">
