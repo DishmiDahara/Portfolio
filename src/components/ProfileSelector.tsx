@@ -8,8 +8,28 @@ export function ProfileAvatar({ id: _id, size = 'lg' }: { id: ProfileId; size?: 
   const box = size === 'lg' ? 'h-44 w-44 sm:h-56 sm:w-56 md:h-60 md:w-60 rounded-2xl' : 'h-8 w-8 rounded-md';
   const src = size === 'lg' ? '/assets/portrait-720.webp' : '/assets/portrait-420.webp';
   return (
-    <span className={`relative block overflow-hidden ${box}`} style={{ background: 'radial-gradient(circle at 50% 30%, #8e1229, #1a0509)' }}>
-      <img src={src} alt="" className="absolute inset-x-0 bottom-0 mx-auto h-[115%] w-auto max-w-none -translate-x-[2%] object-cover object-top" />
+    <span
+      className={`relative block overflow-hidden ${box}`}
+      style={{ background: 'radial-gradient(circle at 50% 34%, #8e1229 0%, #3d0713 56%, #0f0408 100%)' }}
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-45 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.035)_0px,rgba(255,255,255,0.035)_1px,transparent_1px,transparent_22px)]"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,61,90,0.22),transparent_65%)]"
+      />
+      <img
+        src={src}
+        alt=""
+        style={{ left: '50%', transform: 'translateX(-52.7%)' }}
+        className={`pointer-events-none absolute max-w-none select-none object-top ${size === 'lg' ? 'top-[4%] w-[112%]' : 'top-[3%] w-[112%]'}`}
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/65 via-black/20 to-transparent"
+      />
     </span>
   );
 }
