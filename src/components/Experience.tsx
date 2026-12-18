@@ -45,7 +45,7 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  <div className="mt-4 space-y-3 rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3.5">
+                  <div className="mt-4 rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-mist">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="h-3.5 w-3.5 text-crimson-2" />
@@ -56,15 +56,6 @@ export default function Experience() {
                         {item.place}
                       </span>
                     </div>
-
-                    <ul className="space-y-1.5 text-xs leading-relaxed text-mist sm:text-[13px]">
-                      {item.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson-2" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
