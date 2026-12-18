@@ -566,7 +566,7 @@ export const introSlides: IntroSlide[] = [
   },
 ];
 
-export type ProfileId = 'dishmi' | 'recruiter' | 'developer' | 'qalead';
+export type ProfileId = 'dishmi';
 export type SectionId = 'about' | 'experience' | 'originals' | 'education' | 'certifications' | 'skills' | 'extracurricular' | 'story';
 
 export const viewerProfiles: {
@@ -582,27 +582,6 @@ export const viewerProfiles: {
     blurb: 'The full portfolio, in order',
     color: '#e5132b',
     order: ['about', 'experience', 'originals', 'education', 'certifications', 'skills', 'extracurricular', 'story'],
-  },
-  {
-    id: 'recruiter',
-    name: 'Recruiter',
-    blurb: 'CV, experience & certifications first',
-    color: '#4cc9ff',
-    order: ['story', 'experience', 'certifications', 'education', 'originals', 'skills', 'extracurricular', 'about'],
-  },
-  {
-    id: 'developer',
-    name: 'Developer',
-    blurb: 'Projects, GitHub & stack first',
-    color: '#46e3a8',
-    order: ['originals', 'skills', 'experience', 'certifications', 'education', 'extracurricular', 'about', 'story'],
-  },
-  {
-    id: 'qalead',
-    name: 'QA Lead',
-    blurb: 'CEYPETCO QA, QA Suite & skills first',
-    color: '#ffb547',
-    order: ['experience', 'originals', 'certifications', 'skills', 'education', 'extracurricular', 'about', 'story'],
   },
 ];
 
