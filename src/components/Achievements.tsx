@@ -7,7 +7,6 @@ import { EASE, SectionHeading } from './fx';
 
 export default function Achievements() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
-  const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
 
   useScrollLock(Boolean(selectedCert));
 
@@ -23,7 +22,6 @@ export default function Achievements() {
       <SectionHeading
         kicker="Verified Credentials"
         title="Certifications"
-        aside={`${certifications.length} verified · ${issuers.join(' · ')}`}
       />
 
       <div className="gutter grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
