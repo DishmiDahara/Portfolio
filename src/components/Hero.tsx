@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { certifications, profile, projects } from '../data/portfolio';
+import { useRef } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { profile } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -11,66 +11,8 @@ const item = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
 
-function AnimatedCount({ target, active }: { target: number; active: boolean }) {
-  const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(reduced ? target : 0);
-  const [calculating, setCalculating] = useState(false);
-  const [done, setDone] = useState(Boolean(reduced));
-  const firstRunRef = useRef(true);
-
-  useEffect(() => {
-    if (reduced) {
-      setDisplay(target);
-      setCalculating(false);
-      setDone(true);
-      return;
-    }
-    if (!active) {
-      setDisplay(0);
-      setDone(false);
-      setCalculating(false);
-      return;
-    }
-
-    const delay = firstRunRef.current ? 0.7 : 0.1;
-    firstRunRef.current = false;
-
-    setDisplay(0);
-    setDone(false);
-    setCalculating(true);
-
-    // 0.5x speed relative to 1.0s baseline -> 2.0s synchronized count-up
-    const controls = animate(0, target, {
-      duration: 2.0,
-      delay,
-      ease: [0.3, 0.7, 0.4, 1],
-      onUpdate: (latest) => setDisplay(Math.floor(latest)),
-      onComplete: () => {
-        setDisplay(target);
-        setCalculating(false);
-        setDone(true);
-      },
-    });
-    return () => controls.stop();
-  }, [target, active, reduced]);
-
-  return (
-    <motion.span
-      animate={done ? { scale: [1.24, 1] } : { scale: 1 }}
-      transition={{ duration: 0.25, ease: EASE }}
-      className={`inline-block min-w-[1ch] font-bold tabular-nums transition-colors duration-200 ${
-        calculating ? 'text-crimson-2 drop-shadow-[0_0_8px_rgba(255,61,90,0.65)]' : 'text-bone'
-      }`}
-    >
-      {display}
-    </motion.span>
-  );
-}
-
 export default function Hero({ onPlay }: { onPlay: () => void }) {
   const ref = useRef<HTMLElement>(null);
-  const countsRef = useRef<HTMLDivElement>(null);
-  const countsInView = useInView(countsRef, { amount: 0.5 });
   const fine = useFinePointer();
   const { scrollTo } = useSmoothScroll();
 
@@ -165,27 +107,7 @@ export default function Hero({ onPlay }: { onPlay: () => void }) {
           {profile.seriesTag}
         </motion.p>
 
-        <motion.div ref={countsRef} variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <button
-            type="button"
-            onClick={() => scrollTo('#originals')}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] transition hover:border-crimson-2/50 hover:text-bone"
-          >
-            <AnimatedCount target={projects.length} active={countsInView} />
-            <span>Projects</span>
-          </button>
-          <span className="h-1 w-1 rounded-full bg-crimson-2/70" aria-hidden />
-          <button
-            type="button"
-            onClick={() => scrollTo('#certifications')}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] transition hover:border-crimson-2/50 hover:text-bone"
-          >
-            <AnimatedCount target={certifications.length} active={countsInView} />
-            <span>Certificates</span>
-          </button>
-        </motion.div>
-
-        <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+        <motion.p variants={item} className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
           {profile.tagline.join(' • ')}
         </motion.p>
 
