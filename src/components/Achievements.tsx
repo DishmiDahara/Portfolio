@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { certifications, type Certification } from '../data/portfolio';
@@ -7,6 +7,7 @@ import { EASE, SectionHeading } from './fx';
 
 export default function Achievements() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useScrollLock(Boolean(selectedCert));
 
@@ -17,58 +18,48 @@ export default function Achievements() {
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedCert]);
 
+  const stepScroll = (delta: number) => {
+    scrollContainerRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
   return (
     <>
       <SectionHeading
         kicker="Verified Credentials"
         title="Certifications"
-      />
-
-      <div className="gutter grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((c, i) => (
-          <motion.div
-            key={c.name}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-5% 0px' }}
-            transition={{ duration: 0.55, delay: Math.min(i, 6) * 0.05, ease: EASE }}
-            className="h-full"
-          >
+        aside={
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
-              data-cursor="view"
-              onClick={() => setSelectedCert(c)}
-              className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-ink-2 text-left ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:ring-crimson-2/60"
+              onClick={() => stepScroll(-360)}
+              aria-label="Scroll certifications left"
+              className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-black/50 p-2">
-                <img
-                  src={c.image}
-                  alt={`${c.name} certificate`}
-                  loading="lazy"
-                  className="h-full w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2">
-                      {c.issuer}
-                    </span>
-                    <span className="text-[10px] text-smoke">{c.date}</span>
-                  </div>
-                  <h3 className="mt-2 text-base font-semibold leading-snug text-bone">{c.name}</h3>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {c.skills.slice(0, 3).map((s) => (
-                    <span key={s} className="rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-mist">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              &lt;
             </button>
-          </motion.div>
-        ))}
+            <button
+              type="button"
+              onClick={() => stepScroll(360)}
+              aria-label="Scroll certifications right"
+              className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
+            >
+              &gt;
+            </button>
+          </div>
+        }
+      />
+
+      <div className="gutter">
+        <div ref={scrollContainerRef} className="projects-carousel-container py-3" aria-label="Certifications carousel">
+          <div className="projects-carousel-track items-stretch">
+            {certifications.map((c) => (
+              <CertCard key={`cert1-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} />
+            ))}
+            {certifications.map((c) => (
+              <CertCard key={`cert2-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} duplicate />
+            ))}
+          </div>
+        </div>
       </div>
 
       {typeof document !== 'undefined' &&
@@ -134,5 +125,53 @@ export default function Achievements() {
           document.body,
         )}
     </>
+  );
+}
+
+function CertCard({
+  cert,
+  onOpen,
+  duplicate = false,
+}: {
+  cert: Certification;
+  onOpen: () => void;
+  duplicate?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      data-cursor="view"
+      aria-hidden={duplicate || undefined}
+      tabIndex={duplicate ? -1 : undefined}
+      onClick={onOpen}
+      className="projects-carousel-card group relative flex w-[80vw] shrink-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-2 text-left sm:w-[320px] lg:w-[360px]"
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-black/50 p-2">
+        <img
+          src={cert.image}
+          alt={duplicate ? '' : `${cert.name} certificate`}
+          loading="lazy"
+          className="projects-carousel-card-art h-full w-full rounded-md object-contain"
+        />
+      </div>
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2">
+              {cert.issuer}
+            </span>
+            <span className="text-[10px] text-smoke">{cert.date}</span>
+          </div>
+          <h3 className="mt-2 text-base font-semibold leading-snug text-bone">{cert.name}</h3>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {cert.skills.slice(0, 3).map((s) => (
+            <span key={s} className="rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-mist">
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+    </button>
   );
 }
