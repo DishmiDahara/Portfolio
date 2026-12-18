@@ -39,9 +39,9 @@ function AnimatedCount({ target, active }: { target: number; active: boolean }) 
     setDone(false);
     setCalculating(true);
 
-    // 1.5x faster than 1.0s baseline -> ~0.67s synchronized count-up
+    // 0.5x speed relative to 1.0s baseline -> 2.0s synchronized count-up
     const controls = animate(0, target, {
-      duration: 0.67,
+      duration: 2.0,
       delay,
       ease: [0.3, 0.7, 0.4, 1],
       onUpdate: (latest) => setDisplay(Math.floor(latest)),
