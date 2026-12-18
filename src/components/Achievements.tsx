@@ -7,6 +7,7 @@ import { EASE, SectionHeading } from './fx';
 
 export default function Achievements() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useScrollLock(Boolean(selectedCert));
@@ -28,39 +29,63 @@ export default function Achievements() {
         kicker="Verified Credentials"
         title="Certifications"
         aside={
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!showAll && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => stepScroll(-360)}
+                  aria-label="Scroll certifications left"
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
+                >
+                  &lt;
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepScroll(360)}
+                  aria-label="Scroll certifications right"
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
+                >
+                  &gt;
+                </button>
+              </>
+            )}
             <button
               type="button"
-              onClick={() => stepScroll(-360)}
-              aria-label="Scroll certifications left"
-              className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className={`focus-ring inline-flex h-10 items-center gap-2 rounded-full border px-4 text-xs font-semibold uppercase tracking-[0.16em] transition ${
+                showAll
+                  ? 'border-crimson-2/70 bg-crimson/20 text-bone hover:bg-crimson/30'
+                  : 'border-white/20 bg-white/[0.04] text-bone hover:border-crimson-2 hover:text-crimson-2'
+              }`}
             >
-              &lt;
-            </button>
-            <button
-              type="button"
-              onClick={() => stepScroll(360)}
-              aria-label="Scroll certifications right"
-              className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-sm font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
-            >
-              &gt;
+              {showAll ? 'Show Carousel' : `View All (${certifications.length})`}
             </button>
           </div>
         }
       />
 
-      <div className="gutter">
-        <div ref={scrollContainerRef} className="projects-carousel-container py-3" aria-label="Certifications carousel">
-          <div className="projects-carousel-track items-stretch">
-            {certifications.map((c) => (
-              <CertCard key={`cert1-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} />
-            ))}
-            {certifications.map((c) => (
-              <CertCard key={`cert2-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} duplicate />
-            ))}
+      {showAll ? (
+        <div className="gutter grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((c) => (
+            <CertCard key={c.name} cert={c} onOpen={() => setSelectedCert(c)} grid />
+          ))}
+        </div>
+      ) : (
+        <div className="gutter">
+          <div ref={scrollContainerRef} className="projects-carousel-container py-3" aria-label="Certifications carousel">
+            <div className="projects-carousel-track items-stretch">
+              {certifications.map((c) => (
+                <CertCard key={`cert1-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} />
+              ))}
+              {certifications.map((c) => (
+                <CertCard key={`cert2-${c.name}`} cert={c} onOpen={() => setSelectedCert(c)} duplicate />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {typeof document !== 'undefined' &&
         createPortal(
@@ -132,10 +157,12 @@ function CertCard({
   cert,
   onOpen,
   duplicate = false,
+  grid = false,
 }: {
   cert: Certification;
   onOpen: () => void;
   duplicate?: boolean;
+  grid?: boolean;
 }) {
   return (
     <button
@@ -144,7 +171,9 @@ function CertCard({
       aria-hidden={duplicate || undefined}
       tabIndex={duplicate ? -1 : undefined}
       onClick={onOpen}
-      className="projects-carousel-card group relative flex w-[80vw] shrink-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-2 text-left sm:w-[320px] lg:w-[360px]"
+      className={`projects-carousel-card group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-2 text-left ${
+        grid ? 'h-full w-full' : 'w-[80vw] shrink-0 sm:w-[320px] lg:w-[360px]'
+      }`}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-black/50 p-2">
         <img
