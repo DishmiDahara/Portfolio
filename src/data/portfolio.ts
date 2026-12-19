@@ -428,6 +428,18 @@ export type SkillCategory = { id: string; title: string; subtitle: string; skill
 
 export const skillCategories: SkillCategory[] = [
   {
+    id: 'security-cloud',
+    title: 'API Security & Cloud',
+    subtitle: 'Certified fundamentals & auth',
+    skills: [
+      { name: 'API Security', mono: 'As', note: 'APIsec' },
+      { name: 'JWT Authentication', mono: 'Jw' },
+      { name: 'Spring Security', mono: 'Ss' },
+      { name: 'Microsoft Azure Concepts', mono: 'Az' },
+      { name: 'Cloud Computing', mono: 'Cl' },
+    ],
+  },
+  {
     id: 'qa',
     title: 'Quality Assurance',
     subtitle: 'Corporate QA & STLC test tooling',
@@ -438,18 +450,6 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Postman', mono: 'Pm' },
       { name: 'Selenium', mono: 'Se' },
       { name: 'Boundary Value Analysis', mono: 'Bv' },
-    ],
-  },
-  {
-    id: 'security-cloud',
-    title: 'API Security & Cloud',
-    subtitle: 'Certified fundamentals & auth',
-    skills: [
-      { name: 'API Security', mono: 'As', note: 'APIsec' },
-      { name: 'JWT Authentication', mono: 'Jw' },
-      { name: 'Spring Security', mono: 'Ss' },
-      { name: 'Microsoft Azure Concepts', mono: 'Az' },
-      { name: 'Cloud Computing', mono: 'Cl' },
     ],
   },
   {
