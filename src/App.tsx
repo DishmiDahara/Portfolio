@@ -7,7 +7,6 @@ import OpeningSequence from './components/OpeningSequence';
 import ProfileSelector from './components/ProfileSelector';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ContinueWatching from './components/ContinueWatching';
 import Scene from './components/Scene';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -125,7 +124,6 @@ function Series() {
           >
             <main>
               <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} />
-              <ContinueWatching order={order} />
               {order.map((id) => (
                 <Scene
                   key={id}
