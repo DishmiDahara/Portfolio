@@ -263,67 +263,50 @@ export default function Skills() {
       />
 
       <div className="gutter grid gap-8 lg:grid-cols-[296px_minmax(0,1fr)] lg:gap-12">
-        <motion.div
-          initial={reduced ? false : { opacity: 0, x: -20 }}
-          whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: EASE }}
+        <div
           className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0"
           role="tablist"
           aria-label="Skill categories"
         >
           {skillCategories.map((c, i) => (
-            <motion.button
+            <button
               key={c.id}
               type="button"
               role="tab"
               aria-selected={i === cat}
               onClick={() => setCat(i)}
-              initial={reduced ? false : { opacity: 0, x: -12 }}
-              whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
-              whileHover={reduced ? undefined : { x: i === cat ? 0 : 4 }}
-              whileTap={reduced ? undefined : { scale: 0.985 }}
-              className={`group relative shrink-0 rounded-lg px-4 py-3 text-left transition-colors duration-300 lg:px-5 ${
-                i === cat ? 'text-bone' : 'text-smoke hover:text-bone'
+              className={`group relative shrink-0 rounded-lg px-4 py-3 text-left transition-colors duration-200 lg:px-5 ${
+                i === cat
+                  ? 'bg-[linear-gradient(90deg,rgba(229,19,43,0.16),rgba(255,255,255,0.04))] text-bone ring-1 ring-crimson-2/40 shadow-[0_8px_28px_-10px_rgba(229,19,43,0.45)]'
+                  : 'text-smoke hover:bg-white/[0.03] hover:text-bone'
               }`}
             >
               {i === cat && (
-                <motion.span
-                  layoutId="skill-tab"
-                  className="absolute inset-0 rounded-lg bg-[linear-gradient(90deg,rgba(229,19,43,0.16),rgba(255,255,255,0.04))] ring-1 ring-crimson-2/40 shadow-[0_8px_28px_-10px_rgba(229,19,43,0.45)]"
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                />
-              )}
-              {i === cat && (
-                <motion.span
-                  layoutId="skill-bar"
-                  className="absolute bottom-2 left-0 top-2 hidden w-[3px] rounded bg-crimson-2 shadow-[0_0_14px_rgba(255,61,90,0.85)] lg:block"
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                />
-              )}
-              {i === cat && (
-                <motion.span
-                  layoutId="skill-bar-mobile"
-                  className="absolute inset-x-3 bottom-0 h-[2px] rounded bg-crimson-2 shadow-[0_0_10px_rgba(255,61,90,0.8)] lg:hidden"
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                />
+                <>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-2 left-0 top-2 hidden w-[3px] rounded bg-crimson-2 shadow-[0_0_14px_rgba(255,61,90,0.85)] lg:block"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-3 bottom-0 h-[2px] rounded bg-crimson-2 shadow-[0_0_10px_rgba(255,61,90,0.8)] lg:hidden"
+                  />
+                </>
               )}
               <span className="relative block whitespace-nowrap font-display text-2xl tracking-wide lg:text-[28px]">
                 {c.title}
               </span>
-            </motion.button>
+            </button>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="min-h-[340px] overflow-x-hidden py-1"
-          initial={reduced ? false : { opacity: 0, y: 20 }}
-          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
+        <div className="min-h-[360px] overflow-hidden py-1">
+          <div className="mb-5 flex flex-wrap items-center gap-2 text-sm text-mist">
+            <span className="h-1.5 w-1.5 rounded-full bg-crimson-2" aria-hidden />
+            <span className="font-semibold text-bone">{category.title}</span>
+            <span>· {category.subtitle}</span>
+          </div>
+
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={category.id}
@@ -331,39 +314,24 @@ export default function Skills() {
               animate="show"
               exit={reduced ? undefined : 'exit'}
               variants={{
-                hidden: { opacity: 0, x: -32 },
+                hidden: {},
                 show: {
-                  opacity: 1,
-                  x: 0,
-                  transition: { duration: 0.35, ease: EASE, staggerChildren: 0.05, delayChildren: 0.04 },
+                  transition: { staggerChildren: 0.055, delayChildren: 0.02 },
                 },
                 exit: {
                   opacity: 0,
-                  x: 36,
+                  x: 48,
                   transition: { duration: 0.22, ease: EASE },
                 },
               }}
+              className="grid grid-cols-2 gap-3 py-1.5 sm:grid-cols-3 xl:grid-cols-4"
             >
-              <motion.div
-                className="mb-5 flex flex-wrap items-center gap-2 text-sm text-mist"
-                variants={{
-                  hidden: { opacity: 0, x: -24 },
-                  show: { opacity: 1, x: 0, transition: { duration: 0.38, ease: EASE } },
-                  exit: { opacity: 0, x: 24, transition: { duration: 0.18, ease: EASE } },
-                }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-crimson-2" aria-hidden />
-                <span className="font-semibold text-bone">{category.title}</span>
-                <span>· {category.subtitle}</span>
-              </motion.div>
-              <div className="grid grid-cols-2 gap-3 py-1.5 sm:grid-cols-3 xl:grid-cols-4">
-                {category.skills.map((s) => (
-                  <SkillCard key={s.name} skill={s} hue={hue} reduced={reduced} />
-                ))}
-              </div>
+              {category.skills.map((s) => (
+                <SkillCard key={s.name} skill={s} hue={hue} reduced={reduced} />
+              ))}
             </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       <div className="gutter mt-10">
@@ -452,17 +420,15 @@ function SkillCard({ skill, hue, reduced }: { skill: Skill; hue: string; reduced
       onClick={() => setOpen((o) => !o)}
       aria-expanded={open}
       variants={{
-        hidden: { opacity: 0, x: -42, scale: 0.98 },
+        hidden: { opacity: 0, x: -56 },
         show: {
           opacity: 1,
           x: 0,
-          scale: 1,
-          transition: { duration: 0.42, ease: EASE },
+          transition: { duration: 0.45, ease: EASE },
         },
         exit: {
           opacity: 0,
-          x: 32,
-          scale: 0.98,
+          x: 36,
           transition: { duration: 0.2, ease: EASE },
         },
       }}
